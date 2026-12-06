@@ -1,0 +1,23 @@
+date: 2026-12-05 19:36
+branch: feature/mps-mixed-precision-app @ f73972d
+network: iPhone Personal Hotspot (172.20.10.0/28), Mac 172.20.10.3, Windows 172.20.10.4
+mac: Apple M1 Pro, 16 GB RAM, macOS 15.6.1
+mac python 3.12.11, torch 2.15.0, transformers 5.26.0
+mac worker: no memory cap, MPS; windows rtx worker: --mem-limit-gb 1.1
+plan: rtx[0:8] -> omer-macbook-pro[8:24], predicted bottleneck 21.8 ms
+chat: 'Explain pipeline parallelism in two sentences.' 38 prompt + 28 completion tokens in 1.91 s wall (non-streaming, from the Mac to WIN:8000)
+answer identical to the Mac-only (2x MPS worker) run of the same prompt on main
+
+--- Long-prompt test (19:45-19:50) ---
+Purpose: exercise chunked prefill (prompts > 512 tokens split into 512 + rest; the second chunk uses
+SDPA with an explicit boolean mask), which had never run on MPS.
+Prompt: 800 tokens (excerpt of REPORT.md section 2 + a question), greedy, max 100 new tokens.
+Reference: stock transformers 5.26 generate() with repetition_penalty=1.0 (Qwen's default config sets
+1.1; LANShard applies none). HF on MPS fp16 and on CPU fp32 give the same 49 tokens.
+Results (all identical to the reference, 49 tokens):
+  - two-laptop cluster, plan rtx[0:9] -> omer-macbook-pro[9:24]: 800 + 49 tokens in 2.97 s wall
+  - Mac-only cluster (2 MPS workers), prefill micro-batches [512, 288]
+  - StageRunner all layers, MPS fp16 and CPU fp32, one chunk vs two chunks: last-token hidden
+    states differ by exactly 0 between one-chunk and two-chunk on each device
+No MPS CPU-fallback warnings or errors in the worker logs.
+Files: long-prompt/ (prompt, references, outputs, scripts), status-long-prompt.json
