@@ -1,0 +1,10 @@
+=== echo tcp starting 20:22:04
+READY 29600
+=== echo tcp exited with 0 at 20:23:24
+=== echo grpc starting 20:23:24
+READY 29600
+=== echo grpc exited with 0 at 20:24:26
+=== echo gloo starting 20:24:26
+READY 29600
+libc++abi: terminating due to uncaught exception of type gloo::EnforceNotMet: [enforce fail at /Users/runner/work/pytorch/pytorch/third_party/gloo/gloo/transport/uv/pair.cc:554] state_ != CONNECTING. 1 vs 1. Cannot close pair while waiting on connection
+=== echo gloo exited with 134 at 20:24:43

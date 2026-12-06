@@ -1,0 +1,14 @@
+2026-12-05 20:04:16,855 [omer-macbook-pro] INFO joined 172.20.10.4:29500 as omer-macbook-pro (Apple GPU (MPS), mps)
+2026-12-05 20:04:30,970 [omer-macbook-pro] INFO profiling one layer of Qwen/Qwen2.5-0.5B-Instruct for 8s
+2026-12-05 20:04:43,752 [omer-macbook-pro] INFO plan v1 ready: layers 16-23 (loaded 8 in 0.4s)
+2026-12-05 20:05:02,101 [omer-macbook-pro] INFO plan v2 ready: layers 16-23 (loaded 0 in 0.0s)
+2026-12-05 20:05:02,119 [omer-macbook-pro] INFO released v1; holding 8 layers
+2026-12-05 20:06:30,281 [omer-macbook-pro] INFO plan v3 ready: layers 9-23 (loaded 7 in 0.4s)
+2026-12-05 20:06:30,298 [omer-macbook-pro] INFO released v2; holding 15 layers
+2026-12-05 20:07:32,042 [omer-macbook-pro] INFO released v3; holding 0 layers
+2026-12-05 20:09:26,289 [omer-macbook-pro] INFO plan v5 ready: layers 0-23 (loaded 24 in 0.8s)
+2026-12-05 20:09:26,328 [omer-macbook-pro] INFO released v4; holding 24 layers
+2026-12-05 20:10:16,429 [omer-macbook-pro] INFO plan v6 ready: layers 16-23 (loaded 0 in 0.0s)
+2026-12-05 20:10:16,730 [omer-macbook-pro] INFO released v5; holding 8 layers
+2026-12-05 20:11:45,406 [omer-macbook-pro] INFO plan v7 ready: layers 9-23 (loaded 7 in 0.1s)
+2026-12-05 20:11:45,423 [omer-macbook-pro] INFO released v6; holding 15 layers

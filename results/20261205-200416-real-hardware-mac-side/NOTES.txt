@@ -1,0 +1,31 @@
+Mac side of the real-hardware RQ1, RQ2 and RQ3 sessions, 2026-12-05
+====================================================================
+Machines: Windows laptop with RTX 4060 (host: coordinator + "rtx" worker + benchmark clients, 172.20.10.4)
+          MacBook Pro M1 Pro, 16 GB (worker "omer-macbook-pro" on MPS, and the RQ3 echo side, 172.20.10.3)
+Network:  iPhone Personal Hotspot (172.20.10.0/28), about 15 ms RTT between the laptops
+Model:    Qwen/Qwen2.5-0.5B-Instruct. The Mac worker ran with no memory cap and HF_HUB_OFFLINE=1.
+Host-side results (throughput, latency tables) are on the Windows side, for example branch
+results/rq1-real-hardware (results/20261205-200229-serve-real). These files are the Mac's logs.
+
+RQ1 (rq1-mac-worker.log, 20:04-20:12): bench/serve_real.py, six plans in one session.
+  The Mac joined once and followed every plan change: 8 layers (memory split, twice),
+  15 layers (latency split, twice), none (RTX alone), all 24 (Mac alone). Layer loads took
+  0.1-0.8 s. Each release ran the new torch.mps.empty_cache() path, 6 times with no error.
+  Worker exited cleanly when the host finished. No warnings or errors.
+
+RQ3 (rq3-mac-echo.log, 20:22-20:24): bench/rq3_transport.py, Mac = echo, Windows = client.
+  tcp:  completed (exit 0)
+  grpc: completed (exit 0)
+  gloo: the macOS echo aborted 17 s in:
+        gloo::EnforceNotMet ... gloo/transport/uv/pair.cc:554 ... Cannot close pair while waiting
+        on connection (exit 134). Gloo between macOS and Windows did not work in this setup.
+
+RQ2 (rq2-mac-worker.log, 20:22-20:36): two 5-minute closed-loop runs; the host slowed the
+  Mac's worker 2.5x 100 s into each run (emulated throttle on real hardware).
+  Run 1 (20:25-20:30): the Mac kept its 16 layers for the whole run (no re-split).
+  Run 2 (20:30-20:36): throttle at 20:32:16; re-split at 20:32:54 (38 s later) moved the Mac
+        from 16 to 8 layers, then to 7 at 20:34:13. Both switches were staged (nothing to
+        load on the Mac) and the old layers were released cleanly. Plan v4 never reached the
+        Mac: the coordinator numbers every plan it considers, including rejected ones.
+  Which run was drift off and which drift on is inferred from the logs; the host's results
+  name the variants. No warnings or errors in the worker log.

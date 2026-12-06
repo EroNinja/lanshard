@@ -1,0 +1,15 @@
+== sw_vers
+ProductName:		macOS
+ProductVersion:		15.6.1
+BuildVersion:		24G90
+== cpu
+Apple M1 Pro
+== hw.memsize
+17179869184
+== torch / transformers
+2.15.0 5.26.0
+== mac ip
+172.20.10.3
+== repo
+evidence/mac-side-two-laptop-test
+db450f9 Results: Mac side of the two-laptop CUDA + MPS test (Omer)
