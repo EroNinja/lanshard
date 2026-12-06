@@ -24,7 +24,6 @@ pausing service.
 8. [Tests and CI](#tests-and-ci)
 9. [Contributing and code review](#contributing-and-code-review)
 10. [Limitations and open TODOs](#limitations-and-open-todos)
-11. [AI assistance](#ai-assistance)
 
 ---
 
@@ -263,9 +262,3 @@ gh pr create
   runs with emulated links (RQ1 and RQ2, `badlink3` most of all) should be repeated. RQ3 is not affected.
 * **No authentication.** Control, data and HTTP ports accept any host on the network. Do not run on a
   shared network without a firewall.
-
-## AI assistance
-
-The implementation, experiments and report were produced with substantial help from an AI coding assistant
-(Claude Code). The team is responsible for reviewing the design, the code and every claim before submission;
-that is what the review PR is for.
