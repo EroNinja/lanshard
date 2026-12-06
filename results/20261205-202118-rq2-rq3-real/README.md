@@ -2,7 +2,7 @@
 
 2026-12-05, 20:21 to 20:36, one session: `bench/sustained_real.py` on the Windows laptop (coordinator +
 worker `rtx`), the Mac (`omer-macbook-pro`, 172.20.10.3) joined once over an iPhone hotspot and also ran
-the RQ3 echo. RQ3 ran first, on the idle cluster; then RQ2's two variants. Qwen2.5-0.5B-Instruct, FP16,
+the RQ3 echo (Mac: Apple M1 Pro, 16 GB, macOS 15.6.1 (24G90), Python 3.12.11, torch 2.15.0, transformers 5.26.0, reported by Omer at 20:36). RQ3 ran first, on the idle cluster; then RQ2's two variants. Qwen2.5-0.5B-Instruct, FP16,
 TCP, no memory caps. Initial plan `mac[0:16] -> rtx[16:24]` (bottleneck 23.8 ms). The RTX profiled at
 1.54 ms/layer (batch 1) this session vs 1.34 ms 20 minutes earlier (warmer), the Mac at 1.07 ms as before.
 
@@ -26,7 +26,9 @@ TCP, no memory caps. Initial plan `mac[0:16] -> rtx[16:24]` (bottleneck 23.8 ms)
   raw TCP is cheapest, and the network, not the transport, dominates.
 - **Gloo failed**: the two-host process group never formed (`torch.distributed.DistNetworkError:
   Unknown error` on the Windows side; `rq3/rq3-gloo.log`). Earlier notes already flagged Gloo address
-  resolution on this laptop (Docker/WSL adapters) and Gloo on macOS. Not investigated further.
+  resolution on this laptop (Docker/WSL adapters) and Gloo on macOS. The Mac's echo aborted at the same
+  moment (`gloo::EnforceNotMet ... Cannot close pair while waiting on connection`, exit 134;
+  `rq3/rq3-echo-mac.log`). Not investigated further.
 
 ## RQ2: static plan vs drift-triggered repartitioning
 
@@ -44,7 +46,9 @@ What the drift path did (all from `logs/coordinator.log`):
 - Accepted a staged plan (predicted 88.5 -> 45.3 ms bottleneck): `mac[0:8] -> rtx[8:24]`, switched in
   0.2 s with no admission pause, 11 requests migrated by re-prefill, 1 drained.
 - 79 s later re-estimated 4.84x and moved one more layer: `mac[0:7] -> rtx[7:24]`, 0.09 s, 7 migrated,
-  5 drained. The Mac loaded and released layers under load with no errors reported.
+  5 drained. The Mac's own log (`logs/mac-worker.log`) shows `released v2; holding 8 layers` and
+  `released v3; holding 7 layers` with no warnings or errors: the MPS release path, including the new
+  `torch.mps.empty_cache()`, ran on a real Mac under load. Freed memory itself was not measured.
 
 **Result: on real hardware the re-split did not improve throughput.** Relative to its own pre-throttle
 rate the drift-on variant kept 53% vs 51% for the static plan; in absolute terms it was 5% lower after the
@@ -63,11 +67,11 @@ The single-laptop RQ2 (+10% steady state, one run) is therefore not reproduced o
 - One run per variant, one session, 300 s variants (the proposal asks for 30 minutes); static went first.
 - The throttle is emulated (worker sleeps), not real thermal throttling.
 - RQ3: TCP and gRPC measured a minute apart on a shared phone hotspot; no repeats.
-- Mac-side versions and logs: see below if added.
 
 ## Files
 
 - `rq3/tcp`, `rq3/grpc`: `pings.csv` + `summary.json` per backend; `rq3/rq3-*.log` (including the Gloo error).
 - `drift-off/`, `drift-on/`: per-variant `summary.json` (with the 5 s throughput series and events),
   `requests.csv`, `microbatches.csv`, `node_stats.csv`, `drift.csv`, `tokens.json`, `run.json`.
-- `index.json`, `devices.json`, `logs/coordinator.log`, `logs/rtx.log`.
+- `index.json`, `devices.json`, `logs/coordinator.log`, `logs/rtx.log`, `logs/mac-worker.log` (from Omer),
+  `rq3/rq3-echo-mac.log` (from Omer).
