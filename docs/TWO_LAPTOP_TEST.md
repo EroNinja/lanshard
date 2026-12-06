@@ -154,9 +154,10 @@ Tested on one Windows laptop (RTX 4060, torch 2.13 + CUDA 12.6): the full test s
 control panel with an RTX worker plus a CPU worker joined over the Wi-Fi IP, a 16/8 split, streaming chat.
 
 **Never tested:**
-- Any Mac: MPS kernels for every operator used (SDPA with a boolean mask, RMSNorm, RoPE, SwiGLU, KV
-  indexing), the `torch.mps.empty_cache()` calls, unified-memory accounting (the worker reports 66% of
-  free RAM as usable), Apple chip detection in the panel.
+- Since run on a Mac (2026-12-05, M1 Pro, see `results/20261205-*`): every operator in decode and
+  chunked prefill, live re-splits including the `torch.mps.empty_cache()` release path. Still untested:
+  whether the freed memory returns to the OS, unified-memory accounting accuracy (the worker reports
+  66% of free RAM as usable), Apple chip detection in the panel.
 - Two physically separate machines over real Wi-Fi.
 - Whether CUDA and MPS FP16 kernels give the same tokens. CPU-only tests suggest mixing devices adds no
   error beyond FP16 rounding, but real kernels were not exercised.

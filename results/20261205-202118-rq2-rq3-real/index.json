@@ -1,0 +1,20 @@
+[
+ {
+  "variant": "drift-off",
+  "pre_tok_s": 111.86666666666666,
+  "post_tok_s": 57.6,
+  "tokens_after_throttle": 11589,
+  "detect_s": null,
+  "switch_t": null,
+  "plan_at_end": "v1 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms"
+ },
+ {
+  "variant": "drift-on",
+  "pre_tok_s": 103.6,
+  "post_tok_s": 54.903703703703705,
+  "tokens_after_throttle": 10990,
+  "detect_s": 37.70338320732117,
+  "switch_t": 137.92551398277283,
+  "plan_at_end": "v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms"
+ }
+]

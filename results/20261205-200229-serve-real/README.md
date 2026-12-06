@@ -58,7 +58,8 @@ separates the head from the layers.
 - The coordinator's device was not varied (it used CUDA on the RTX laptop). A follow-up should cost the
   head in the planner, or run it on CPU or on the other machine, and repeat.
 - Memory-first order in both pairs; no interleaving of order.
-- Mac-side versions and the Mac worker log: see below if added.
+- Mac: Apple M1 Pro, 16 GB, macOS 15.6.1, torch 2.15.0, transformers 5.26.0 (reported at 20:36 the same
+  evening; assumed unchanged for this run). The Mac worker log for this run was not collected.
 
 ## Files
 

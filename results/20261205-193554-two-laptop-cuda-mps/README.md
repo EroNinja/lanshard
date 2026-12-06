@@ -9,8 +9,8 @@ hotspot, started with the control panel (`python -m lanshard.app`), branch `feat
 |---|---|---|
 | Node id | `rtx` | `omer-macbook-pro` |
 | Device | NVIDIA GeForce RTX 4060 Laptop GPU, CUDA | Apple GPU (MPS) |
-| OS | Windows 11 (reported as "Windows 10") | Darwin 24.6.0 (macOS 15.6) |
-| Software | Python 3.10.11, torch 2.13.0+cu126, transformers 5.13.1 | not recorded |
+| OS | Windows 11 (reported as "Windows 10") | macOS 15.6.1 (Darwin 24.6.0), Apple M1 Pro, 16 GB |
+| Software | Python 3.10.11, torch 2.13.0+cu126, transformers 5.13.1 | Python 3.12.11, torch 2.15.0, transformers 5.26.0 (reported at 20:36, assumed unchanged) |
 | Memory reported | 1.1 GB (capped with `--mem-limit-gb 1.1`) | 3.55 GB (66% of free RAM) |
 | Role | coordinator + worker | worker |
 
@@ -88,4 +88,4 @@ cannot say which. No errors or MPS fallbacks appeared in the host logs; the Mac'
 - `agreement.py`, `agreement.json`: the token agreement check and its raw outputs.
 - `long_prompts.py`, `long_prompts.json`: the long-prompt check and its raw outputs.
 
-Not collected: the Mac's worker log, Mac chip and RAM, torch version on the Mac.
+Not collected: the Mac's worker log for this run. Mac chip, RAM and versions were reported later the same evening.

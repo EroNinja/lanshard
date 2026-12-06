@@ -1,0 +1,356 @@
+{
+ "n_requests": 175,
+ "wall_s": 321.80354022979736,
+ "gen_tokens": 22244,
+ "throughput_tok_s": 69.12291885948717,
+ "per_request_tok_s": 6.798553280512135,
+ "ttft_ms": {
+  "p50": 259.5219612121582,
+  "p95": 1023.5586166381785,
+  "p99": 2133.0308008193906
+ },
+ "tpot_ms": {
+  "p50": 124.58206386100954,
+  "p95": 229.01418431273473,
+  "p99": 255.39586833265957
+ },
+ "itl_ms": {
+  "p50": 164.274,
+  "p95": 276.998,
+  "p99": 388.663
+ },
+ "decode_mb": {
+  "n": 5718,
+  "mean_size": 3.8564183280867437,
+  "loop_ms_p50": 130.576250001468,
+  "compute_ms_p50": 65.929,
+  "network_ms_p50": 19.299950002718255,
+  "deser_ms_p50": 0.15040000102226622,
+  "queue_ms_p50": 27.612
+ },
+ "nodes": {
+  "rtx": {
+   "busy_frac": 0.8183380937305158,
+   "bubble_ratio": 0.1816619062694842,
+   "peak_alloc_gb": 0.6192960739135742,
+   "rss_gb": 1.4952583312988281,
+   "n_layers": 17
+  },
+  "omer-macbook-pro": {
+   "busy_frac": 0.756432207155243,
+   "bubble_ratio": 0.24356779284475705,
+   "peak_alloc_gb": 0.0,
+   "rss_gb": 0.317138671875,
+   "n_layers": 7
+  }
+ },
+ "plan": "v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms",
+ "mean_bubble_ratio": 0.21261484955712062,
+ "tag": "drift-on",
+ "throughput_pre": 103.6,
+ "throughput_post": 54.903703703703705,
+ "tokens_after_throttle": 10990,
+ "detect_s": 37.70338320732117,
+ "transition": {
+  "steady_after_tok_s": 54.9,
+  "switch_t": 137.92551398277283,
+  "lost_token_s": 212.99999999999994,
+  "degraded_s_equiv": 3.8797814207650263
+ },
+ "series": {
+  "t": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160,
+   165,
+   170,
+   175,
+   180,
+   185,
+   190,
+   195,
+   200,
+   205,
+   210,
+   215,
+   220,
+   225,
+   230,
+   235,
+   240,
+   245,
+   250,
+   255,
+   260,
+   265,
+   270,
+   275,
+   280,
+   285,
+   290,
+   295
+  ],
+  "tok_s": [
+   70.4,
+   112.0,
+   121.2,
+   103.0,
+   117.8,
+   107.4,
+   83.4,
+   117.8,
+   103.8,
+   104.4,
+   111.2,
+   105.6,
+   107.4,
+   102.0,
+   106.6,
+   95.6,
+   108.4,
+   103.6,
+   103.4,
+   91.2,
+   64.8,
+   46.2,
+   56.2,
+   56.2,
+   48.6,
+   58.4,
+   57.0,
+   35.2,
+   47.0,
+   64.0,
+   57.8,
+   63.0,
+   62.2,
+   60.6,
+   24.8,
+   50.4,
+   62.2,
+   54.6,
+   58.4,
+   64.0,
+   59.4,
+   61.4,
+   60.6,
+   37.0,
+   49.2,
+   56.4,
+   57.2,
+   57.6,
+   49.8,
+   56.8,
+   56.4,
+   57.4,
+   54.0,
+   54.4,
+   59.8,
+   50.4,
+   51.4,
+   58.6,
+   57.4,
+   61.2
+  ]
+ },
+ "events": [
+  {
+   "t": 34.642393589019775,
+   "event": "drift_baseline",
+   "node": "omer-macbook-pro",
+   "baseline": 0.917
+  },
+  {
+   "t": 34.642393589019775,
+   "event": "drift_baseline",
+   "node": "rtx",
+   "baseline": 1.262
+  },
+  {
+   "t": 100.00213432312012,
+   "event": "set_slowdown",
+   "node": "omer-macbook-pro",
+   "factor": 2.5
+  },
+  {
+   "t": 137.70338320732117,
+   "event": "replan_trigger",
+   "reason": "drift omer-macbook-pro x3.71",
+   "scale": {
+    "omer-macbook-pro": 3.714
+   }
+  },
+  {
+   "t": 137.7253816127777,
+   "event": "replan_accepted",
+   "version": 3,
+   "option": "staged",
+   "predicted_gain": 0.955,
+   "current_ms": 88.5,
+   "new_ms": 45.3,
+   "options_equiv_bottleneck_ms": {
+    "keep": 88.5,
+    "staged": 45.3
+   },
+   "pause_est_s": 10.0
+  },
+  {
+   "t": 137.73638439178467,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 3,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 137.92551398277283,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 3,
+   "loaded": 8,
+   "load_s": 0.2
+  },
+  {
+   "t": 137.92551398277283,
+   "event": "switch",
+   "version": 3,
+   "old": 2,
+   "stage_s": 0.2,
+   "plan": "v3 latency: omer-macbook-pro[0:8]=44.3ms -> rtx[8:24]=45.3ms | bottleneck 45.3ms"
+  },
+  {
+   "t": 137.92551398277283,
+   "event": "migrate",
+   "old": 2,
+   "new": 3,
+   "moved_now": 0,
+   "moved_on_return": 11,
+   "left_to_drain": 1
+  },
+  {
+   "t": 141.93728947639465,
+   "event": "drained",
+   "version": 2
+  },
+  {
+   "t": 216.74358558654785,
+   "event": "replan_trigger",
+   "reason": "drift omer-macbook-pro x4.84",
+   "scale": {
+    "omer-macbook-pro": 4.838
+   }
+  },
+  {
+   "t": 216.76258635520935,
+   "event": "replan_accepted",
+   "version": 5,
+   "option": "staged",
+   "predicted_gain": 0.143,
+   "current_ms": 57.7,
+   "new_ms": 50.5,
+   "options_equiv_bottleneck_ms": {
+    "keep": 57.7,
+    "staged": 50.5
+   },
+   "pause_est_s": 10.0
+  },
+  {
+   "t": 216.7725887298584,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 5,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 216.84909439086914,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 5,
+   "loaded": 1,
+   "load_s": 0.08
+  },
+  {
+   "t": 216.84909439086914,
+   "event": "switch",
+   "version": 5,
+   "old": 3,
+   "stage_s": 0.09,
+   "plan": "v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms"
+  },
+  {
+   "t": 216.84909439086914,
+   "event": "migrate",
+   "old": 3,
+   "new": 5,
+   "moved_now": 2,
+   "moved_on_return": 5,
+   "left_to_drain": 5
+  },
+  {
+   "t": 221.94766306877136,
+   "event": "drained",
+   "version": 3
+  }
+ ],
+ "config": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "advertise": "172.20.10.4",
+  "port": 29500,
+  "workers": 2,
+  "local_id": "rtx",
+  "local_device": "cuda",
+  "local_mem_limit_gb": null,
+  "policy": "latency",
+  "modes": "off,on",
+  "node": "omer-macbook-pro",
+  "factor": 2.5,
+  "duration": 300,
+  "throttle_at": 100,
+  "concurrency": 12,
+  "threshold": 0.25,
+  "sustain": 30,
+  "calib": 15,
+  "bin": 5,
+  "kv_budget": 16384,
+  "profile_budget": 8,
+  "overhead_gb": 0.3,
+  "seed": 0,
+  "rq3_peer": "172.20.10.3:29600",
+  "rq3_backends": "tcp,grpc,gloo",
+  "rq3_sizes": "8192,16384,65536,1048576,4194304",
+  "rq3_timeout": 240.0,
+  "rq3_gap": 10,
+  "out": null
+ }
+}
