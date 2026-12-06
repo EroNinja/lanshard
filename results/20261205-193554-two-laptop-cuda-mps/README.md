@@ -47,6 +47,26 @@ So a CUDA + MPS pipeline gives the same text as one GPU on most prompts; differe
 the size of FP16 rounding, as the CPU-only mixed-precision tests predicted. Eight prompts is a small
 sample, and this run cannot say whether the one FP16 mismatch comes from the MPS kernels or the FP16 hop.
 
+## Long prompts (second session, 19:48)
+
+Same two laptops, host restarted with the coordinator fix; the plan came out `rtx[0:9] ->
+omer-macbook-pro[9:24]` (bottleneck 23.6 ms; the Mac profiled slightly slower than at 19:35).
+`long_prompts.py` / `long_prompts.json`: slices of `REPORT.md` + `docs/REVIEW.md` with a summarize
+instruction, 128 new tokens, temperature 0, one request at a time, streaming API. This exercises the
+continued-chunk attention path (explicit boolean mask) on MPS for the first time, and 512-token hops of
+about 0.9 MB over Wi-Fi.
+
+| Prompt tokens | Prefill chunks | Time to first token | Total | Decode rate | vs transformers FP16 CUDA | vs FP32 CPU |
+|---|---|---|---|---|---|---|
+| 642 | 2 | 0.57 s | 6.2 s | 22.6 tok/s | exact | exact |
+| 1542 | 4 | 1.27 s | 7.65 s | 19.9 tok/s | differs at token 101 | differs at token 101 |
+| 3042 | 6 | 1.77 s | 8.22 s | 19.7 tok/s | exact | exact |
+
+The one difference is a formatting near-tie: the cluster opened an indented sub-bullet where
+transformers continued the line, with the same words. Both transformers references agree with each
+other there, so it comes from the pipeline (MPS kernels, the FP16 hop or chunked attention); this run
+cannot say which. No errors or MPS fallbacks appeared in the host logs; the Mac's log was not collected.
+
 ## What went wrong first (kept for honesty)
 
 1. **First attempt (19:28):** the Mac joined, then sent no heartbeat for 74.6 s, so the coordinator
@@ -66,5 +86,6 @@ sample, and this run cannot say whether the one FP16 mismatch comes from the MPS
 - `coordinator.log`, `rtx-worker.log`: host-side logs from the panel (second attempt).
 - `panel_serving_chat.jpg`: the control panel serving, with the chat answer.
 - `agreement.py`, `agreement.json`: the token agreement check and its raw outputs.
+- `long_prompts.py`, `long_prompts.json`: the long-prompt check and its raw outputs.
 
 Not collected: the Mac's worker log, Mac chip and RAM, torch version on the Mac.

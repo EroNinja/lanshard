@@ -1,0 +1,50 @@
+[
+  {
+    "target_tokens": 600,
+    "prompt_tokens": 642,
+    "prefill_chunks": 2,
+    "cluster": "- **Problem:** A model that fits on a single laptop can be pipelined across multiple laptops on a Wi-Fi network.\n- **Solution:** LANShard, a coordinator plus workers that serve one LLM pipelined across heterogeneous machines.\n- **Key Features:**\n  - **Partitioning:** Per-layer profiling, exact DP partitioner, drift-triggered repartitioning, continuous batching, and three swappable transports.\n  - **Performance:** \n    - **Throughput:** Beats memory-proportional partitioning by +9% and +16% throughput on heterogeneous devices.\n    - **Bubble Ratio:** Lower",
+    "ttft_s": 0.57,
+    "total_s": 6.2,
+    "out_tokens": 128,
+    "decode_tok_s": 22.6,
+    "hf_fp16_cuda": "- **Problem:** A model that fits on a single laptop can be pipelined across multiple laptops on a Wi-Fi network.\n- **Solution:** LANShard, a coordinator plus workers that serve one LLM pipelined across heterogeneous machines.\n- **Key Features:**\n  - **Partitioning:** Per-layer profiling, exact DP partitioner, drift-triggered repartitioning, continuous batching, and three swappable transports.\n  - **Performance:** \n    - **Throughput:** Beats memory-proportional partitioning by +9% and +16% throughput on heterogeneous devices.\n    - **Bubble Ratio:** Lower",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "- **Problem:** A model that fits on a single laptop can be pipelined across multiple laptops on a Wi-Fi network.\n- **Solution:** LANShard, a coordinator plus workers that serve one LLM pipelined across heterogeneous machines.\n- **Key Features:**\n  - **Partitioning:** Per-layer profiling, exact DP partitioner, drift-triggered repartitioning, continuous batching, and three swappable transports.\n  - **Performance:** \n    - **Throughput:** Beats memory-proportional partitioning by +9% and +16% throughput on heterogeneous devices.\n    - **Bubble Ratio:** Lower",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "target_tokens": 1500,
+    "prompt_tokens": 1542,
+    "prefill_chunks": 4,
+    "cluster": "### Summary of LANShard Project\n\n**Project Overview:**\nLANShard is a device-aware LLM layer partitioning system designed to serve one LLM pipelined across heterogeneous machines. It partitions by measured layer time and exact DP partitioning, with drift-triggered repartitioning and continuous batching. The system runs on a single laptop with emulated heterogeneity (CPU, GPU, memory caps, Wi-Fi delay emulation).\n\n**Key Features:**\n1. **Partitioning by Layer Time:**\n   - Measured layer time beats memory-proportional partitioning by up to 9% and 16% throughput",
+    "ttft_s": 1.27,
+    "total_s": 7.65,
+    "out_tokens": 128,
+    "decode_tok_s": 19.9,
+    "hf_fp16_cuda": "### Summary of LANShard Project\n\n**Project Overview:**\nLANShard is a device-aware LLM layer partitioning system designed to serve one LLM pipelined across heterogeneous machines. It partitions by measured layer time and exact DP partitioning, with drift-triggered repartitioning and continuous batching. The system runs on a single laptop with emulated heterogeneity (CPU, GPU, memory caps, Wi-Fi delay emulation).\n\n**Key Features:**\n1. **Partitioning by Layer Time:** Measured layer time beats memory-proportional partitioning by up to 9% and 16% throughput on heterogeneous devices",
+    "hf_fp16_cuda_exact": false,
+    "hf_fp16_cuda_first_diff_token": 101,
+    "hf_fp32_cpu": "### Summary of LANShard Project\n\n**Project Overview:**\nLANShard is a device-aware LLM layer partitioning system designed to serve one LLM pipelined across heterogeneous machines. It partitions by measured layer time and exact DP partitioning, with drift-triggered repartitioning and continuous batching. The system runs on a single laptop with emulated heterogeneity (CPU, GPU, memory caps, Wi-Fi delay emulation).\n\n**Key Features:**\n1. **Partitioning by Layer Time:** Measured layer time beats memory-proportional partitioning by up to 9% and 16% throughput on heterogeneous devices",
+    "hf_fp32_cpu_exact": false,
+    "hf_fp32_cpu_first_diff_token": 101
+  },
+  {
+    "target_tokens": 3000,
+    "prompt_tokens": 3042,
+    "prefill_chunks": 6,
+    "cluster": "### 1. Problem\n\nA model that fits on no single laptop can be served by pipelining its layers across several laptops on one Wi-Fi network. Existing systems (llama.cpp RPC, exo, Petals) decide the split once, from free memory. We set out to test three claims from our proposal:\n\n- **RQ1.** Partitioning by *measured per-layer time* (plus measured hop latency) beats memory-proportional partitioning on throughput and p99 TPOT when devices are heterogeneous.\n- **RQ2.** Repartitioning when a node's stage time drifts",
+    "ttft_s": 1.77,
+    "total_s": 8.22,
+    "out_tokens": 128,
+    "decode_tok_s": 19.7,
+    "hf_fp16_cuda": "### 1. Problem\n\nA model that fits on no single laptop can be served by pipelining its layers across several laptops on one Wi-Fi network. Existing systems (llama.cpp RPC, exo, Petals) decide the split once, from free memory. We set out to test three claims from our proposal:\n\n- **RQ1.** Partitioning by *measured per-layer time* (plus measured hop latency) beats memory-proportional partitioning on throughput and p99 TPOT when devices are heterogeneous.\n- **RQ2.** Repartitioning when a node's stage time drifts",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "### 1. Problem\n\nA model that fits on no single laptop can be served by pipelining its layers across several laptops on one Wi-Fi network. Existing systems (llama.cpp RPC, exo, Petals) decide the split once, from free memory. We set out to test three claims from our proposal:\n\n- **RQ1.** Partitioning by *measured per-layer time* (plus measured hop latency) beats memory-proportional partitioning on throughput and p99 TPOT when devices are heterogeneous.\n- **RQ2.** Repartitioning when a node's stage time drifts",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  }
+]
