@@ -1,0 +1,8 @@
+[tcp] pinging 172.20.10.3:29600
+backend     bytes  rtt p50      p99     ser   deser    xfer  +vs tcp
+tcp         8192   17.117   32.392   0.128   0.083   8.347    0.000
+tcp        16384   16.639   32.947   0.093   0.075   8.152    0.000
+tcp        65536   18.571   36.576   0.073   0.058   9.154    0.000
+tcp      1048576  108.167  146.027   0.098   0.088  53.898    0.000
+tcp      4194304  382.406  510.197   0.154   0.122 190.927    0.000
+results: D:\Faisal\Creations\Claude\lanshard\results\20261205-202324-rq3-transport-wifi-real-tcp

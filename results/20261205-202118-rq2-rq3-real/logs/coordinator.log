@@ -1,0 +1,52 @@
+2026-12-05 20:21:24,555 [coord] INFO coordinator up: control 172.20.10.4:29500, data 172.20.10.4:57134 (tcp), model Qwen/Qwen2.5-0.5B-Instruct on cuda
+coordinator up; other laptops join 172.20.10.4:29500
+2026-12-05 20:21:26,906 [coord] INFO event join {'node': 'rtx', 'accel': 'NVIDIA GeForce RTX 4060 Laptop GPU', 'mem_free_gb': 6.94}
+2026-12-05 20:22:10,655 [coord] INFO event join {'node': 'omer-macbook-pro', 'accel': 'Apple GPU (MPS)', 'mem_free_gb': 3.46}
+2026-12-05 20:22:26,648 [coord] INFO event profiled {'node': 'rtx', 't_decode_ms': {'1': 1.543300000776071, '2': 1.9585999980336055, '4': 2.829999997629784, '8': 4.41290000162553}, 't_prefill_ms_per_tok': 0.0077, 'mem_layer_mb': 28.4}
+2026-12-05 20:22:36,861 [coord] INFO event profiled {'node': 'omer-macbook-pro', 't_decode_ms': {'1': 1.072749961167574, '2': 1.3492500293068588, '4': 1.48974999319762, '8': 1.8372079939581454}, 't_prefill_ms_per_tok': 0.0136, 'mem_layer_mb': 28.4}
+2026-12-05 20:22:39,153 [coord] INFO event rtt {'matrix': {'coordinator': {'rtx': 0.07860000187065452, 'omer-macbook-pro': 15.458100002433639}, 'rtx': {'omer-macbook-pro': 15.538, 'coordinator': 0.083}, 'omer-macbook-pro': {'rtx': 14.453, 'coordinator': 15.256}}, 'mbps': {'coordinator': {'omer-macbook-pro': 86.10502600001108}, 'rtx': {'omer-macbook-pro': 90.3}, 'omer-macbook-pro': {'rtx': 98.7, 'coordinator': 203.0}}}
+2026-12-05 20:22:39,166 [coord] INFO planned v1 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms (12.37 ms to plan)
+2026-12-05 20:22:39,356 [coord] INFO event node_ready {'node': 'rtx', 'version': 1, 'loaded': 8, 'load_s': 0.17}
+2026-12-05 20:22:39,668 [coord] INFO event node_ready {'node': 'omer-macbook-pro', 'version': 1, 'loaded': 16, 'load_s': 0.47}
+2026-12-05 20:22:39,707 [coord] INFO event switch {'version': 1, 'old': None, 'stage_s': 0.5, 'plan': 'v1 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms'}
+[rq3] tcp: --peer 172.20.10.3:29600 --backends tcp --bind 172.20.10.4 --sizes 8192,16384,65536,1048576,4194304 --tag wifi-real-tcp
+[rq3] tcp: done, see D:\Faisal\Creations\Claude\lanshard\results\20261205-202118-rq2-real-300s\rq3-tcp.log
+[rq3] grpc: --peer 172.20.10.3:29600 --backends grpc --bind 172.20.10.4 --sizes 8192,16384,65536,1048576,4194304 --tag wifi-real-grpc
+[rq3] grpc: done, see D:\Faisal\Creations\Claude\lanshard\results\20261205-202118-rq2-real-300s\rq3-grpc.log
+[rq3] gloo: --peer 172.20.10.3:29600 --backends gloo --bind 172.20.10.4 --sizes 8192,16384,65536,1048576,4194304 --tag wifi-real-gloo
+[rq3] gloo: done, see D:\Faisal\Creations\Claude\lanshard\results\20261205-202118-rq2-real-300s\rq3-gloo.log
+2026-12-05 20:26:35,501 [coord] INFO event set_slowdown {'node': 'omer-macbook-pro', 'factor': 2.5}
+{"variant": "drift-off", "pre_tok_s": 111.86666666666666, "post_tok_s": 57.6, "tokens_after_throttle": 11589, "detect_s": null, "switch_t": null, "plan_at_end": "v1 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms"}
+2026-12-05 20:30:23,726 [coord] INFO event set_slowdown {'node': 'omer-macbook-pro', 'factor': 1.0}
+2026-12-05 20:30:35,733 [coord] INFO planned v2 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms (6.67 ms to plan)
+2026-12-05 20:30:35,734 [coord] INFO event node_ready {'node': 'rtx', 'version': 2, 'loaded': 0, 'load_s': 0.0}
+2026-12-05 20:30:35,757 [coord] INFO event node_ready {'node': 'omer-macbook-pro', 'version': 2, 'loaded': 0, 'load_s': 0.0}
+2026-12-05 20:30:35,757 [coord] INFO event switch {'version': 2, 'old': 1, 'stage_s': 0.02, 'plan': 'v2 latency: omer-macbook-pro[0:16]=23.8ms -> rtx[16:24]=22.6ms | bottleneck 23.8ms'}
+2026-12-05 20:30:35,757 [coord] INFO event migrate {'old': 1, 'new': 2, 'moved_now': 0, 'moved_on_return': 0, 'left_to_drain': 0}
+2026-12-05 20:30:35,757 [coord] INFO event drained {'version': 1}
+2026-12-05 20:31:11,603 [coord] INFO event drift_baseline {'node': 'omer-macbook-pro', 'baseline': 0.917}
+2026-12-05 20:31:11,603 [coord] INFO event drift_baseline {'node': 'rtx', 'baseline': 1.262}
+2026-12-05 20:32:16,963 [coord] INFO event set_slowdown {'node': 'omer-macbook-pro', 'factor': 2.5}
+2026-12-05 20:32:54,664 [coord] INFO event replan_trigger {'reason': 'drift omer-macbook-pro x3.71', 'scale': {'omer-macbook-pro': 3.714}}
+2026-12-05 20:32:54,680 [coord] INFO planned v3 latency: omer-macbook-pro[0:8]=44.3ms -> rtx[8:24]=45.3ms | bottleneck 45.3ms (15.26 ms to plan)
+2026-12-05 20:32:54,686 [coord] INFO planned v4 latency: omer-macbook-pro[0:8]=44.3ms -> rtx[8:24]=45.3ms | bottleneck 45.3ms (5.52 ms to plan)
+2026-12-05 20:32:54,686 [coord] INFO event replan_accepted {'version': 3, 'option': 'staged', 'predicted_gain': 0.955, 'current_ms': 88.5, 'new_ms': 45.3, 'options_equiv_bottleneck_ms': {'keep': 88.5, 'staged': 45.3}, 'pause_est_s': 10.0}
+2026-12-05 20:32:54,697 [coord] INFO event node_ready {'node': 'omer-macbook-pro', 'version': 3, 'loaded': 0, 'load_s': 0.0}
+2026-12-05 20:32:54,886 [coord] INFO event node_ready {'node': 'rtx', 'version': 3, 'loaded': 8, 'load_s': 0.2}
+2026-12-05 20:32:54,886 [coord] INFO event switch {'version': 3, 'old': 2, 'stage_s': 0.2, 'plan': 'v3 latency: omer-macbook-pro[0:8]=44.3ms -> rtx[8:24]=45.3ms | bottleneck 45.3ms'}
+2026-12-05 20:32:54,886 [coord] INFO event migrate {'old': 2, 'new': 3, 'moved_now': 0, 'moved_on_return': 11, 'left_to_drain': 1}
+2026-12-05 20:32:58,898 [coord] INFO event drained {'version': 2}
+2026-12-05 20:34:13,704 [coord] INFO event replan_trigger {'reason': 'drift omer-macbook-pro x4.84', 'scale': {'omer-macbook-pro': 4.838}}
+2026-12-05 20:34:13,717 [coord] INFO planned v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms (12.56 ms to plan)
+2026-12-05 20:34:13,722 [coord] INFO planned v6 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms (4.82 ms to plan)
+2026-12-05 20:34:13,723 [coord] INFO event replan_accepted {'version': 5, 'option': 'staged', 'predicted_gain': 0.143, 'current_ms': 57.7, 'new_ms': 50.5, 'options_equiv_bottleneck_ms': {'keep': 57.7, 'staged': 50.5}, 'pause_est_s': 10.0}
+2026-12-05 20:34:13,733 [coord] INFO event node_ready {'node': 'omer-macbook-pro', 'version': 5, 'loaded': 0, 'load_s': 0.0}
+2026-12-05 20:34:13,810 [coord] INFO event node_ready {'node': 'rtx', 'version': 5, 'loaded': 1, 'load_s': 0.08}
+2026-12-05 20:34:13,810 [coord] INFO event switch {'version': 5, 'old': 3, 'stage_s': 0.09, 'plan': 'v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms'}
+2026-12-05 20:34:13,810 [coord] INFO event migrate {'old': 3, 'new': 5, 'moved_now': 2, 'moved_on_return': 5, 'left_to_drain': 5}
+2026-12-05 20:34:18,908 [coord] INFO event drained {'version': 3}
+{"variant": "drift-on", "pre_tok_s": 103.6, "post_tok_s": 54.903703703703705, "tokens_after_throttle": 10990, "detect_s": 37.70338320732117, "switch_t": 137.92551398277283, "plan_at_end": "v5 latency: omer-macbook-pro[0:7]=50.5ms -> rtx[7:24]=48.1ms | bottleneck 50.5ms"}
+results: D:\Faisal\Creations\Claude\lanshard\results\20261205-202118-rq2-real-300s
+2026-12-05 20:36:00,501 [coord] INFO event node_lost {'node': 'omer-macbook-pro'}
+2026-12-05 20:36:00,610 [coord] INFO event node_lost {'node': 'rtx'}
+2026-12-05 20:36:00,610 [coord] INFO tcp link closed: ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)

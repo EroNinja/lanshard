@@ -1,0 +1,8 @@
+[grpc] pinging 172.20.10.3:29600
+backend     bytes  rtt p50      p99     ser   deser    xfer  +vs tcp
+grpc        8192   19.335   32.230   0.198   0.163   9.306    0.000
+grpc       16384   21.140   33.038   0.258   0.223  10.090    0.000
+grpc       65536   20.307   36.244   0.180   0.157   9.817    0.000
+grpc     1048576  110.606  150.717   1.685   1.495  52.123    0.000
+grpc     4194304  478.591  783.382   5.035   4.810 229.450    0.000
+results: D:\Faisal\Creations\Claude\lanshard\results\20261205-202427-rq3-transport-wifi-real-grpc
