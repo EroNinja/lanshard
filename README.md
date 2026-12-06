@@ -102,6 +102,7 @@ lanshard/            the system
   transport.py       TCP / gRPC / Gloo stage channels, netem emulation, control-plane JSON
   api.py             OpenAI-compatible HTTP server
   cluster.py         run a whole cluster on one machine
+  app.py, app.html   local control panel (python -m lanshard.app): Host / Join, live plan, chat
 bench/               experiment scripts (see Experiments), plotting, cluster presets
 tests/               unit + end-to-end tests
 results/             every run's raw data (CSV/JSON/logs) + figures/ (plots and tables)
@@ -131,7 +132,19 @@ Linux. Models download from Hugging Face on first use (Qwen2.5-0.5B/1.5B-Instruc
 
 ## Run it
 
-**On real laptops (same Wi-Fi).** On the coordinator machine:
+**Easiest: the control panel.** On every laptop:
+
+```bash
+python -m lanshard.app
+```
+
+It opens `http://localhost:7000`. On one laptop press **Host** (starts the coordinator, and a worker unless
+unticked); on the others press **Join** and type the host's IP, or press **Find host** (UDP broadcast, which
+some hotspots block). The page shows the detected device (CUDA / MPS / CPU), the Wi-Fi IP it advertises,
+the live layer plan and a chat box. The panel only listens on localhost; the coordinator and workers it
+starts are the same processes as the commands below, and their logs show in the page.
+
+**On real laptops (same Wi-Fi), from the command line.** On the coordinator machine:
 
 ```bash
 python -m lanshard.coordinator --model Qwen/Qwen2.5-1.5B-Instruct --workers 3 --http 8000
