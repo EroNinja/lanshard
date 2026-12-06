@@ -17,9 +17,13 @@ bench = ["datasets", "matplotlib", "pandas", "pytest"]
 lanshard-coordinator = "lanshard.coordinator:main"
 lanshard-worker = "lanshard.worker:main"
 lanshard-cluster = "lanshard.cluster:main"
+lanshard-app = "lanshard.app:main"
 
 [tool.setuptools]
 packages = ["lanshard"]
+
+[tool.setuptools.package-data]
+lanshard = ["app.html"]
 
 [tool.ruff]
 line-length = 120

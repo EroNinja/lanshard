@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANShard control panel</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f24; --muted: #5d6673; --line: #dfe3e8;
+    --accent: #2f6fde; --accent-ink: #ffffff; --ok: #1f8a4c; --warn: #b26a00; --bad: #c0392b;
+    --s0: #2f6fde; --s1: #1f8a4c; --s2: #b26a00; --s3: #8e44ad; --s4: #c0392b; --s5: #16a085;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111418; --card: #1a1e24; --ink: #e6e9ee; --muted: #9aa3ae; --line: #2c323a;
+            --accent: #5b8ff0; --s0: #5b8ff0; --s1: #3fb877; --s2: #e0a040; --s3: #b77fd6; --s4: #e06b5d; --s5: #3cc8a8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { font-size: 18px; margin: 0; margin-right: auto; }
+  .chip { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .chip b { color: var(--ink); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(320px, 400px) 1fr; gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 20px; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .row > .shrink { flex: 0 0 auto; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  .tabs { display: flex; gap: 0; margin-bottom: 4px; }
+  .tabs button { flex: 1; border-radius: 0; }
+  .tabs button:first-child { border-radius: 6px 0 0 6px; }
+  .tabs button:last-child { border-radius: 0 6px 6px 0; }
+  .tabs button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .checks { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+  .checks li { padding: 3px 0 3px 22px; position: relative; }
+  .checks li::before { position: absolute; left: 0; font-weight: 700; }
+  .checks li.ok::before { content: "\2713"; color: var(--ok); }
+  .checks li.warn::before { content: "!"; color: var(--warn); left: 5px; }
+  .checks li.bad::before { content: "\2717"; color: var(--bad); }
+  .msg { font-size: 13.5px; margin-top: 10px; padding: 8px 10px; border-radius: 6px; display: none; }
+  .msg.err { display: block; background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+  .msg.info { display: block; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .phase { font-size: 14px; }
+  .phase .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+  .phase.serving .dot { background: var(--ok); }
+  .phase.busy .dot { background: var(--warn); animation: pulse 1.2s infinite; }
+  .phase.bad .dot { background: var(--bad); }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .planbar { display: flex; height: 44px; border-radius: 6px; overflow: hidden; margin: 12px 0 6px; border: 1px solid var(--line); }
+  .planbar div { display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; font-size: 12.5px; min-width: 0; overflow: hidden; white-space: nowrap; padding: 0 4px; }
+  .planbar div b { font-size: 13px; }
+  .axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .kpis { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .kpis b { display: block; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #chatlog { height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: var(--bg); }
+  .bubble { margin: 6px 0; padding: 8px 11px; border-radius: 8px; max-width: 85%; white-space: pre-wrap; word-wrap: break-word; }
+  .bubble.user { background: var(--accent); color: var(--accent-ink); margin-left: auto; }
+  .bubble.assistant { background: var(--card); border: 1px solid var(--line); }
+  .bubble.meta { font-size: 12px; color: var(--muted); background: none; padding: 0 2px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; font-size: 13.5px; }
+  pre.log { font: 12px/1.4 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; max-height: 260px; overflow: auto; white-space: pre-wrap; margin: 6px 0 0; }
+  .empty { color: var(--muted); font-size: 13.5px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LANShard control panel</h1>
+  <span class="chip" id="chip-dev">Device: <b>detecting...</b></span>
+  <span class="chip" id="chip-ip">Wi-Fi IP: <b>...</b></span>
+  <span class="chip" id="chip-host">Host: <b>...</b></span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>This laptop</h2>
+      <ul class="checks" id="checks"><li class="warn">Detecting device (first time takes a few seconds)...</li></ul>
+    </div>
+
+    <div class="card" id="setup">
+      <div class="tabs"><button id="tab-host" class="on">Host</button><button id="tab-join">Join</button></div>
+
+      <div id="form-host">
+        <p class="hint">Starts the coordinator here. Other laptops join this one. Start Host first.</p>
+        <label for="h-model">Model</label>
+        <select id="h-model"></select>
+        <input type="text" id="h-model-custom" class="hidden" placeholder="Hugging Face id, e.g. Qwen/Qwen2.5-3B-Instruct">
+        <label for="h-workers">Workers to wait for (all laptops, including this one)</label>
+        <input type="number" id="h-workers" min="1" max="16" value="2">
+        <label><input type="checkbox" id="h-local" checked> Also run a worker on this laptop</label>
+      </div>
+
+      <div id="form-join" class="hidden">
+        <p class="hint">Starts a worker here that connects to the host laptop.</p>
+        <label for="j-host">Host IP</label>
+        <div class="row"><input type="text" id="j-host" placeholder="e.g. 172.20.10.4"><button class="shrink" id="btn-find">Find host</button><button class="shrink" id="btn-test">Test</button></div>
+        <div class="hint" id="j-found"></div>
+      </div>
+
+      <div id="worker-opts">
+        <label for="w-node">Worker name</label>
+        <input type="text" id="w-node">
+        <label for="w-device">Device</label>
+        <select id="w-device"><option value="auto">auto (best available)</option><option value="cuda">cuda (NVIDIA)</option><option value="mps">mps (Apple silicon)</option><option value="cpu">cpu</option></select>
+        <label for="w-cap">Memory cap: <b id="w-cap-val">none</b></label>
+        <input type="range" id="w-cap" min="0" max="16" step="0.1" value="0">
+        <div class="hint">0 means no cap. A cap makes the planner give this laptop fewer layers. For the 0.5B two-laptop test, set 1.1 GB on the NVIDIA laptop, or the whole model fits there and the Mac may get no layers.</div>
+      </div>
+      <label for="advertise">This laptop's address for the others (Wi-Fi IP)</label>
+      <select id="advertise"></select>
+
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="btn-start">Start host</button>
+        <button class="danger shrink" id="btn-stop" disabled>Stop</button>
+      </div>
+      <div class="msg" id="setup-msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Processes</h2>
+      <div id="procs" class="empty">Nothing running.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Cluster</h2>
+      <div class="phase" id="phase"><span class="dot"></span><span id="phase-text">idle</span></div>
+      <div id="plan" class="empty" style="margin-top:10px">No plan yet. It appears once every worker has joined and been profiled.</div>
+    </div>
+
+    <div class="card">
+      <h2>Chat</h2>
+      <div id="chatlog"><div class="bubble meta">Answers come from the model split across the laptops above.</div></div>
+      <div class="row" style="margin-top:10px">
+        <textarea id="chat-in" rows="2" placeholder="Ask something. Enter sends, Shift+Enter adds a line."></textarea>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="shrink" style="margin:0">Max tokens</label>
+        <input type="number" id="chat-max" value="128" min="1" max="2048" style="max-width:90px" class="shrink">
+        <span></span>
+        <button class="shrink" id="btn-clear">Clear</button>
+        <button class="primary shrink" id="btn-send">Send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const COLORS = ["--s0", "--s1", "--s2", "--s3", "--s4", "--s5"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+let role = "host", info = null, state = null, history = [], busy = false;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+function gb(b) { return b == null ? "?" : (b / 2 ** 30).toFixed(1) + " GB"; }
+function msg(text, kind) { const m = $("setup-msg"); m.textContent = text || ""; m.className = "msg " + (text ? kind : ""); }
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  return r.json();
+}
+
+// ---------------------------------------------------------------- setup form
+function setRole(r) {
+  role = r;
+  $("tab-host").classList.toggle("on", r === "host");
+  $("tab-join").classList.toggle("on", r === "join");
+  $("form-host").classList.toggle("hidden", r !== "host");
+  $("form-join").classList.toggle("hidden", r !== "join");
+  $("worker-opts").classList.toggle("hidden", r === "host" && !$("h-local").checked);
+  $("btn-start").textContent = r === "host" ? "Start host" : "Join host";
+  msg("");
+}
+$("tab-host").onclick = () => setRole("host");
+$("tab-join").onclick = () => setRole("join");
+$("h-local").onchange = () => setRole(role);
+$("h-model").onchange = () => $("h-model-custom").classList.toggle("hidden", $("h-model").value !== "custom");
+$("w-cap").oninput = () => { const v = +$("w-cap").value; $("w-cap-val").textContent = v ? v.toFixed(1) + " GB" : "none"; };
+
+$("btn-find").onclick = async () => {
+  $("j-found").textContent = "Looking for a host on this network...";
+  const r = await api("/api/discover");
+  if (!r.hosts.length) { $("j-found").textContent = "No host answered. Type its IP instead (the host page shows it at the top). Some hotspots block broadcasts."; return; }
+  const h = r.hosts[0];
+  $("j-host").value = h.ip;
+  $("j-found").textContent = `Found ${h.hostname} (${h.ip}), model ${h.model}` + (r.hosts.length > 1 ? `, and ${r.hosts.length - 1} more` : "");
+};
+$("btn-test").onclick = async () => {
+  const host = $("j-host").value.trim();
+  if (!host) return msg("Enter the host IP first.", "err");
+  const r = await api("/api/check", {host});
+  msg(r.message, r.ok ? "info" : "err");
+};
+
+$("btn-start").onclick = async () => {
+  $("btn-start").disabled = true;
+  msg(role === "join" ? "Checking the host and starting the worker..." : "Starting...", "info");
+  const common = {node_id: $("w-node").value.trim(), device: $("w-device").value, mem_cap: +$("w-cap").value, advertise: $("advertise").value};
+  const model = $("h-model").value === "custom" ? $("h-model-custom").value.trim() : $("h-model").value;
+  const r = role === "host"
+    ? await api("/api/host", {...common, model, workers: +$("h-workers").value, local_worker: $("h-local").checked})
+    : await api("/api/join", {...common, host_ip: $("j-host").value.trim()});
+  if (r.error) { msg(r.error, "err"); $("btn-start").disabled = false; } else msg("");
+  poll();
+};
+$("btn-stop").onclick = async () => { await api("/api/stop", {}); msg(""); poll(); };
+
+// ---------------------------------------------------------------- device and checks
+async function loadInfo() {
+  info = await api("/api/info");
+  const d = info.device;
+  const ips = info.ips.length ? info.ips : [{ip: info.default_ip, iface: "default route"}];
+  if (!$("advertise").options.length) {
+    $("advertise").innerHTML = ips.map(r => `<option value="${esc(r.ip)}">${esc(r.ip)} (${esc(r.iface)}${r.wifi ? ", Wi-Fi" : ""})</option>`).join("");
+    $("h-model").innerHTML = info.models.map(m => `<option>${esc(m)}</option>`).join("") + `<option value="custom">other...</option>`;
+    $("w-node").value = info.node_id;
+  }
+  $("chip-ip").innerHTML = `Wi-Fi IP: <b>${esc(ips[0].ip)}</b>`;
+  if (!d) { setTimeout(loadInfo, 1500); return; }
+  $("chip-dev").innerHTML = `Device: <b>${esc(d.kind.toUpperCase())}</b> ${esc(d.name)}`;
+  const c = [];
+  if (d.error) c.push(["bad", "PyTorch did not load: " + d.error.split("\n").slice(-2).join(" ")]);
+  else {
+    c.push([d.kind === "cpu" ? "warn" : "ok", `${d.kind === "cuda" ? "CUDA" : d.kind === "mps" ? "MPS" : "No GPU, CPU only"}: ${d.name}`]);
+    c.push(["ok", `Memory: ${gb(d.mem_free)} usable of ${gb(d.mem_total)}` + (d.kind === "mps" ? " (unified memory, 66% of free RAM)" : "")]);
+    c.push(["ok", `PyTorch ${d.torch}, Python ${info.python}, ${info.os}`]);
+  }
+  for (const w of d.warnings || []) c.push(["bad", w]);
+  const wifi = info.ips.find(r => r.wifi);
+  c.push(wifi ? ["ok", `Wi-Fi address ${wifi.ip} (${wifi.iface})`] : ["warn", "No interface named Wi-Fi found; check the address picker below"]);
+  if (info.ips.some(r => r.score < 0)) c.push(["warn", "VPN or virtual adapters present (Docker, Tailscale, WSL). The picker skips them; make sure it shows the Wi-Fi IP."]);
+  if (info.os === "Windows") c.push(["warn", "Windows firewall: allow Python on Private networks and set this network to Private (ports are random, one port rule is not enough)"]);
+  $("checks").innerHTML = c.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join("");
+  if (d.kind === "mps") $("w-device").value = "mps";
+}
+
+// ---------------------------------------------------------------- live state
+function renderProcs(procs) {
+  const keys = Object.keys(procs || {});
+  if (!keys.length) { $("procs").innerHTML = "Nothing running."; $("procs").className = "empty"; return; }
+  $("procs").className = "";
+  const open = new Set([...document.querySelectorAll("#procs details[open]")].map(d => d.dataset.k));
+  const scroll = {};
+  document.querySelectorAll("#procs pre").forEach(p => scroll[p.dataset.k] = p.scrollHeight - p.scrollTop - p.clientHeight < 20);
+  $("procs").innerHTML = keys.map(k => {
+    const p = procs[k];
+    const st = p.alive ? `<span style="color:var(--ok)">running</span>` : `<span style="color:var(--bad)">exited (${p.code})</span>`;
+    return `<details data-k="${k}" ${open.has(k) || !p.alive ? "open" : ""}><summary><b>${esc(k)}</b> ${st}</summary><pre class="log" data-k="${k}">${esc(p.log.join("\n"))}</pre></details>`;
+  }).join("");
+  document.querySelectorAll("#procs pre").forEach(p => { if (scroll[p.dataset.k] !== false) p.scrollTop = p.scrollHeight; });
+}
+
+function renderPlan(st) {
+  if (!st || !st.plan) {
+    $("plan").className = "empty";
+    $("plan").innerHTML = state && state.status_error && state.role ? `No plan yet. ${esc(state.phase)}.` : "No plan yet. It appears once every worker has joined and been profiled.";
+    return;
+  }
+  const p = st.plan, L = p.num_layers, nodes = st.nodes || {};
+  const bar = p.stages.map((s, i) => `<div style="flex:${s.end - s.start};background:${COLORS[i % COLORS.length]}" title="${esc(s.node_id)}: layers ${s.start}-${s.end - 1}"><b>${esc(s.node_id)}</b>${s.end - s.start} layers</div>`).join("");
+  const rows = p.stages.map((s, i) => {
+    const n = nodes[s.node_id] || {}, prof = n.profile || {}, t1 = (prof.t_decode_ms || {})["1"];
+    const ratio = n.stats && n.stats.ratio != null ? n.stats.ratio.toFixed(2) : "-";
+    return `<tr><td><span class="swatch" style="background:${COLORS[i % COLORS.length]}"></span>${esc(s.node_id)}</td>
+      <td>${esc(n.accel || "?")}<br><span class="hint">${esc(n.os || "")}</span></td>
+      <td class="num">${s.start} to ${s.end - 1} (${s.end - s.start})</td>
+      <td class="num">${t1 != null ? (+t1).toFixed(2) + " ms" : "-"}</td>
+      <td class="num">${(+s.cost_ms).toFixed(1)} ms</td>
+      <td class="num">${ratio} / x${(+n.scale || 1).toFixed(2)}</td>
+      <td class="num">${n.mem_free_gb ?? "?"} GB</td>
+      <td>${n.alive ? '<span style="color:var(--ok)">yes</span>' : '<span style="color:var(--bad)">no</span>'}</td></tr>`;
+  }).join("");
+  const idle = Object.keys(nodes).filter(k => !p.stages.some(s => s.node_id === k));
+  $("plan").className = "";
+  $("plan").innerHTML = `
+    <div class="kpis" style="margin-top:4px">
+      <div><b>v${p.version}</b>plan</div><div><b>${esc(p.policy)}</b>policy</div>
+      <div><b>${(+p.bottleneck_ms).toFixed(1)} ms</b>bottleneck stage</div>
+      <div><b>${st.active}</b>active requests</div><div><b>${st.waiting}</b>waiting</div>
+      <div><b>${st.stage_ms_ewma != null ? (+st.stage_ms_ewma).toFixed(1) + " ms" : "-"}</b>slowest stage, live</div>
+    </div>
+    <div class="planbar">${bar}</div>
+    <div class="axis"><span>layer 0</span><span>${esc(st.model)}, ${L} layers</span><span>layer ${L - 1}</span></div>
+    <table><thead><tr><th>Node</th><th>Device</th><th>Layers</th><th>Per layer (b=1)</th><th>Stage cost</th><th>Drift / scale</th><th>Mem free</th><th>Alive</th></tr></thead><tbody>${rows}</tbody></table>
+    ${idle.length ? `<p class="hint">Joined but given no layers: ${idle.map(esc).join(", ")}. Lower the memory cap on the other laptop if you want every device used.</p>` : ""}`;
+}
+
+async function poll() {
+  try { state = await api("/api/state"); } catch (e) { return; }
+  const running = !!state.role;
+  $("btn-start").disabled = running;
+  $("btn-stop").disabled = !running;
+  $("tab-host").disabled = $("tab-join").disabled = running;
+  if (running) setRoleView(state.role);
+  $("chip-host").innerHTML = state.role === "host" ? `Host: <b>this laptop (${esc(state.host_ip)})</b>` : state.role === "join" ? `Host: <b>${esc(state.host_ip)}</b>` : "Host: <b>none</b>";
+  const ph = $("phase");
+  ph.className = "phase " + (state.phase === "serving" ? "serving" : state.phase === "idle" ? "" : state.phase.includes("stopped") ? "bad" : "busy");
+  $("phase-text").textContent = state.phase === "idle" ? "idle: choose Host or Join" : state.phase;
+  renderProcs(state.procs);
+  renderPlan(state.status);
+}
+function setRoleView(r) { if (role !== r) setRole(r); }
+
+// ---------------------------------------------------------------- chat
+function bubble(cls, text) {
+  const d = document.createElement("div"); d.className = "bubble " + cls; d.textContent = text;
+  $("chatlog").appendChild(d); $("chatlog").scrollTop = $("chatlog").scrollHeight; return d;
+}
+async function send() {
+  const text = $("chat-in").value.trim();
+  if (!text || busy) return;
+  busy = true; $("btn-send").disabled = true; $("chat-in").value = "";
+  history.push({role: "user", content: text});
+  bubble("user", text);
+  const out = bubble("assistant", "...");
+  const t0 = performance.now(); let first = null, n = 0, reply = "";
+  try {
+    const r = await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({messages: history, max_tokens: +$("chat-max").value || 128})});
+    if (!r.ok || !(r.headers.get("Content-Type") || "").includes("event-stream")) {
+      const j = await r.json().catch(() => ({}));
+      throw new Error(j.error || r.statusText);
+    }
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const ev = buf.slice(0, i); buf = buf.slice(i + 2);
+        const data = ev.replace(/^data: ?/, "");
+        if (data === "[DONE]") continue;
+        try {
+          const delta = JSON.parse(data).choices[0].delta.content;
+          if (delta) { if (first === null) first = performance.now(); reply += delta; n++; out.textContent = reply; $("chatlog").scrollTop = $("chatlog").scrollHeight; }
+        } catch (e) {}
+      }
+    }
+    history.push({role: "assistant", content: reply});
+    const secs = (performance.now() - t0) / 1000;
+    bubble("meta", `${secs.toFixed(1)} s total` + (first !== null ? `, first text after ${((first - t0) / 1000).toFixed(1)} s, ${n} chunks` : ""));
+  } catch (e) {
+    history.pop();
+    out.textContent = "Error: " + e.message; out.style.color = "var(--bad)";
+  }
+  busy = false; $("btn-send").disabled = false; $("chat-in").focus();
+}
+$("btn-send").onclick = send;
+$("chat-in").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+$("btn-clear").onclick = () => { history = []; $("chatlog").innerHTML = ""; };
+
+loadInfo();
+poll();
+setInterval(poll, 1500);
+</script>
+</body>
+</html>

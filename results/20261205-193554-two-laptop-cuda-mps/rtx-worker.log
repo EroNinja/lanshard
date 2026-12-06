@@ -1,0 +1,4 @@
+$ -m lanshard.worker --coordinator 172.20.10.4:29500 --node-id rtx --advertise 172.20.10.4 --transport tcp --device cuda --mem-limit-gb 1.1
+2026-12-05 19:34:41,642 [rtx] INFO joined 172.20.10.4:29500 as rtx (NVIDIA GeForce RTX 4060 Laptop GPU, cuda)
+2026-12-05 19:35:11,376 [rtx] INFO profiling one layer of Qwen/Qwen2.5-0.5B-Instruct for 15s
+2026-12-05 19:35:53,727 [rtx] INFO plan v1 ready: layers 0-7 (loaded 8 in 0.1s)
