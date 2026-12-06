@@ -1,0 +1,74 @@
+[
+ {
+  "step": "memory",
+  "started": "20:05:05",
+  "plan": "v2 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms",
+  "throughput_tok_s": 79.9,
+  "tpot_p50_ms": 239.9,
+  "tpot_p99_ms": 309.8,
+  "ttft_p50_ms": 258.4,
+  "ttft_p99_ms": 7253.9,
+  "bubble": 0.395,
+  "wall_s": 83.0
+ },
+ {
+  "step": "latency",
+  "started": "20:06:33",
+  "plan": "v3 latency: rtx[0:9]=22.3ms -> omer-macbook-pro[9:24]=22.0ms | bottleneck 22.3ms",
+  "throughput_tok_s": 117.1,
+  "tpot_p50_ms": 127.2,
+  "tpot_p99_ms": 161.0,
+  "ttft_p50_ms": 185.7,
+  "ttft_p99_ms": 476.7,
+  "bubble": 0.283,
+  "wall_s": 56.7
+ },
+ {
+  "step": "solo:rtx",
+  "started": "20:07:35",
+  "plan": "v4 latency: rtx[0:24]=59.6ms | bottleneck 59.6ms",
+  "throughput_tok_s": 61.0,
+  "tpot_p50_ms": 349.5,
+  "tpot_p99_ms": 444.0,
+  "ttft_p50_ms": 322.0,
+  "ttft_p99_ms": 18952.0,
+  "bubble": 0.52,
+  "wall_s": 108.7
+ },
+ {
+  "step": "solo:omer-macbook-pro",
+  "started": "20:09:29",
+  "plan": "v5 latency: omer-macbook-pro[0:24]=35.2ms | bottleneck 35.2ms",
+  "throughput_tok_s": 146.4,
+  "tpot_p50_ms": 62.7,
+  "tpot_p99_ms": 70.9,
+  "ttft_p50_ms": 158.4,
+  "ttft_p99_ms": 444.9,
+  "bubble": 0.571,
+  "wall_s": 45.3
+ },
+ {
+  "step": "memory",
+  "started": "20:10:20",
+  "plan": "v6 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms",
+  "throughput_tok_s": 79.2,
+  "tpot_p50_ms": 246.0,
+  "tpot_p99_ms": 321.2,
+  "ttft_p50_ms": 233.0,
+  "ttft_p99_ms": 7135.4,
+  "bubble": 0.4,
+  "wall_s": 83.8
+ },
+ {
+  "step": "latency",
+  "started": "20:11:48",
+  "plan": "v7 latency: rtx[0:9]=22.3ms -> omer-macbook-pro[9:24]=22.0ms | bottleneck 22.3ms",
+  "throughput_tok_s": 114.1,
+  "tpot_p50_ms": 137.4,
+  "tpot_p99_ms": 167.1,
+  "ttft_p50_ms": 197.6,
+  "ttft_p99_ms": 503.6,
+  "bubble": 0.29,
+  "wall_s": 58.1
+ }
+]

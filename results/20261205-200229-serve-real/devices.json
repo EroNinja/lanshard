@@ -1,0 +1,30 @@
+[
+ {
+  "node": "rtx",
+  "host": "LAPTOP-6915658E",
+  "os": "Windows 10",
+  "accel": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "device": "cuda",
+  "mem_free_gb": 6.89,
+  "ram_total_gb": 15.8,
+  "slowdown": 1.0,
+  "t_layer_b1_ms": 1.3411000036285259,
+  "t_layer_b4_ms": 2.4827999950503,
+  "t_prefill_ms_per_tok": 0.006348437494807513,
+  "mem_layer_mb": 28.4
+ },
+ {
+  "node": "omer-macbook-pro",
+  "host": "Omer-MacBook-Pro.local",
+  "os": "Darwin 24.6.0",
+  "accel": "Apple GPU (MPS)",
+  "device": "mps",
+  "mem_free_gb": 3.42,
+  "ram_total_gb": 16.0,
+  "slowdown": 1.0,
+  "t_layer_b1_ms": 1.0680420091375709,
+  "t_layer_b4_ms": 1.465915993321687,
+  "t_prefill_ms_per_tok": 0.013433922049443936,
+  "mem_layer_mb": 28.4
+ }
+]
