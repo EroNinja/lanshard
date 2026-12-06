@@ -343,19 +343,33 @@ class Coordinator:
     # ================================================================ bootstrap
     def bootstrap(self, n_workers: int, timeout: float = 600.0, policy: Optional[str] = None) -> Plan:
         """Wait for workers, profile them (I1), measure RTTs, plan (I2) and install the plan."""
-        self._wait(lambda: len(self.alive_nodes()) >= n_workers, timeout, f"{n_workers} workers to join")
-        self.profile_all(timeout)
+        deadline = time.time() + timeout
+        while True:
+            self._wait(lambda: len(self.alive_nodes()) >= n_workers, max(1.0, deadline - time.time()),
+                       f"{n_workers} workers to join")
+            # a worker lost during profiling (Wi-Fi drop, crash) is not fatal: wait for it to rejoin,
+            # then profile only the nodes that have no profile yet
+            self.profile_all(timeout, only_missing=True)
+            if sum(1 for n in self.alive_nodes() if n.profile) >= n_workers:
+                break
+            log.warning("a worker was lost during profiling; waiting for %d profiled workers", n_workers)
         self.measure_rtts(timeout)
         plan = self.compute_plan(policy or self.policy)
         self.install_plan(plan, timeout)
         return plan
 
-    def profile_all(self, timeout: float = 600.0):
+    def profile_all(self, timeout: float = 600.0, only_missing: bool = False):
         nodes = self.alive_nodes()
         # profile one node at a time so co-located workers do not disturb each other's timings
         for n in nodes:
+            if not n.alive or (only_missing and n.profile is not None):
+                continue
             n.profile = n.error = None
-            n.conn.send({"type": "profile", "model": self.model, "budget_s": self.profile_budget_s})
+            try:
+                n.conn.send({"type": "profile", "model": self.model, "budget_s": self.profile_budget_s})
+            except OSError:
+                log.warning("cannot reach %s to profile it (connection lost)", n.node_id)
+                continue
             self._wait(lambda: n.profile is not None or not n.alive or n.error, timeout,
                        f"profile of {n.node_id}")
             if n.error:
