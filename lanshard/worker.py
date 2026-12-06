@@ -217,6 +217,8 @@ class Worker:
                                      slowdown=self.slowdown)
         if self.device.startswith("cuda"):
             torch.cuda.empty_cache()
+        elif self.device.startswith("mps"):
+            torch.mps.empty_cache()
         info = device_info(self.device, self.mem_limit_gb)
         self.ctrl.send({"type": "profile_result", "node_id": self.node_id, "profile": self.profile,
                         "mem_free": info["mem_free"]})
@@ -272,6 +274,8 @@ class Worker:
                 log.exception("staging plan v%d failed", plan.version)
             if self.device.startswith("cuda"):
                 torch.cuda.empty_cache()
+            elif self.device.startswith("mps"):
+                torch.mps.empty_cache()
             self.ctrl.send({"type": "prepare_failed", "node_id": self.node_id, "version": plan.version,
                             "error": "oom" if oom else repr(e)})
 
@@ -292,6 +296,8 @@ class Worker:
                 del self.runner.layers[li]
         if self.device.startswith("cuda"):
             torch.cuda.empty_cache()
+        elif self.device.startswith("mps"):
+            torch.mps.empty_cache()
         log.info("released v%d; holding %d layers", version, len(self.runner.layers))
 
     def _sender(self, node_id: str) -> T.Sender:
