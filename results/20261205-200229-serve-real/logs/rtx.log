@@ -1,0 +1,14 @@
+2026-12-05 20:02:38,988 [rtx] INFO joined 172.20.10.4:29500 as rtx (NVIDIA GeForce RTX 4060 Laptop GPU, cuda)
+2026-12-05 20:04:17,129 [rtx] INFO profiling one layer of Qwen/Qwen2.5-0.5B-Instruct for 8s
+2026-12-05 20:04:43,946 [rtx] INFO plan v1 ready: layers 0-15 (loaded 16 in 0.3s)
+2026-12-05 20:05:02,363 [rtx] INFO plan v2 ready: layers 0-15 (loaded 0 in 0.0s)
+2026-12-05 20:05:02,378 [rtx] INFO released v1; holding 16 layers
+2026-12-05 20:06:30,183 [rtx] INFO plan v3 ready: layers 0-8 (loaded 0 in 0.0s)
+2026-12-05 20:06:30,573 [rtx] INFO released v2; holding 9 layers
+2026-12-05 20:07:32,264 [rtx] INFO plan v4 ready: layers 0-23 (loaded 15 in 0.2s)
+2026-12-05 20:07:32,271 [rtx] INFO released v3; holding 24 layers
+2026-12-05 20:09:26,624 [rtx] INFO released v4; holding 0 layers
+2026-12-05 20:10:16,971 [rtx] INFO plan v6 ready: layers 0-15 (loaded 16 in 0.3s)
+2026-12-05 20:10:16,973 [rtx] INFO released v5; holding 16 layers
+2026-12-05 20:11:45,526 [rtx] INFO plan v7 ready: layers 0-8 (loaded 0 in 0.0s)
+2026-12-05 20:11:45,681 [rtx] INFO released v6; holding 9 layers

@@ -1,0 +1,638 @@
+{
+ "status": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "transport": "tcp",
+  "policy": "memory",
+  "active_version": 6,
+  "plan": {
+   "version": 6,
+   "policy": "memory",
+   "stages": [
+    {
+     "node_id": "rtx",
+     "start": 0,
+     "end": 16,
+     "cost_ms": 47.41491342140217
+    },
+    {
+     "node_id": "omer-macbook-pro",
+     "start": 16,
+     "end": 24,
+     "cost_ms": 18.464150527218656
+    }
+   ],
+   "bottleneck_ms": 47.41491342140217,
+   "latency_ms": 65.89731394934213,
+   "num_layers": 24,
+   "plan_time_ms": 0.10200000542681664,
+   "meta": {
+    "scale": {},
+    "specs": [
+     {
+      "node_id": "rtx",
+      "t_layer_ms": 2.4827999950503,
+      "mem_free": 7396655104,
+      "mem_layer": 29824768,
+      "kv_bytes_per_layer": 8388608,
+      "overhead": 322122547
+     },
+     {
+      "node_id": "omer-macbook-pro",
+      "t_layer_ms": 1.465915993321687,
+      "mem_free": 3669800386,
+      "mem_layer": 29824768,
+      "kv_bytes_per_layer": 8388608,
+      "overhead": 322122547
+     }
+    ]
+   }
+  },
+  "waiting": 0,
+  "active": 0,
+  "inflight_mbs": 0,
+  "nodes": {
+   "rtx": {
+    "alive": true,
+    "accel": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows 10",
+    "mem_free_gb": 6.89,
+    "profile": {
+     "model": "Qwen/Qwen2.5-0.5B-Instruct",
+     "dtype": "float16",
+     "context": 512,
+     "t_decode_ms": {
+      "1": 1.3411000036285259,
+      "2": 1.7453000036766753,
+      "4": 2.4827999950503,
+      "8": 3.89740000537131
+     },
+     "t_prefill_ms_per_tok": 0.006348437494807513,
+     "mem_layer": 29824768,
+     "kv_per_tok_layer": 512,
+     "num_layers": 24,
+     "slowdown": 1.0
+    },
+    "rtt": {
+     "omer-macbook-pro": 14.009799997438677,
+     "coordinator": 0.038300000596791506
+    },
+    "baseline": null,
+    "scale": 1.0,
+    "stats": {
+     "node_id": "rtx",
+     "t": 1796526704.866238,
+     "ratio": 1.1006503646355243,
+     "n_ratio": 238,
+     "busy_s": 79.04458330001944,
+     "wall_s": 85.89239770000131,
+     "msgs": 1028,
+     "recv": 5360,
+     "inbox": 0,
+     "last_mb": 6987,
+     "links": {
+      "omer-macbook-pro": {
+       "enq": 4387,
+       "sent": 4387,
+       "pending": 0
+      },
+      "coordinator": {
+       "enq": 973,
+       "sent": 973,
+       "pending": 0
+      }
+     },
+     "slowdown": 1.0,
+     "layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "kv_reqs": 0,
+     "mem": {
+      "rss": 1612439552,
+      "peak_alloc": 703171072,
+      "alloc": 491176960,
+      "kv": 0
+     }
+    }
+   },
+   "omer-macbook-pro": {
+    "alive": true,
+    "accel": "Apple GPU (MPS)",
+    "os": "Darwin 24.6.0",
+    "mem_free_gb": 3.42,
+    "profile": {
+     "model": "Qwen/Qwen2.5-0.5B-Instruct",
+     "dtype": "float16",
+     "context": 512,
+     "t_decode_ms": {
+      "1": 1.0680420091375709,
+      "2": 1.3353750109672546,
+      "4": 1.465915993321687,
+      "8": 1.8037910340353847
+     },
+     "t_prefill_ms_per_tok": 0.013433922049443936,
+     "mem_layer": 29824768,
+     "kv_per_tok_layer": 512,
+     "num_layers": 24,
+     "slowdown": 1.0
+    },
+    "rtt": {
+     "rtx": 14.697625010740012,
+     "coordinator": 12.812750006560236
+    },
+    "baseline": null,
+    "scale": 1.0,
+    "stats": {
+     "node_id": "omer-macbook-pro",
+     "t": 1796526705.153586,
+     "ratio": 1.3957357802439658,
+     "n_ratio": 230,
+     "busy_s": 24.237136304320302,
+     "wall_s": 86.42043229099363,
+     "msgs": 1028,
+     "recv": 6014,
+     "inbox": 0,
+     "last_mb": 6987,
+     "links": {
+      "coordinator": {
+       "enq": 6014,
+       "sent": 6014,
+       "pending": 0
+      }
+     },
+     "slowdown": 1.0,
+     "layers": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "kv_reqs": 0,
+     "mem": {
+      "rss": 444891136,
+      "kv": 0
+     }
+    }
+   }
+  },
+  "loop_ms_ewma": 54.25099879049195,
+  "stage_ms_ewma": 26.25926095963468
+ },
+ "events": [
+  {
+   "t": 3.6378047466278076,
+   "event": "join",
+   "node": "rtx",
+   "accel": "NVIDIA GeForce RTX 4060 Laptop GPU",
+   "mem_free_gb": 6.94
+  },
+  {
+   "t": 101.77698683738708,
+   "event": "join",
+   "node": "omer-macbook-pro",
+   "accel": "Apple GPU (MPS)",
+   "mem_free_gb": 3.53
+  },
+  {
+   "t": 115.87897491455078,
+   "event": "profiled",
+   "node": "rtx",
+   "t_decode_ms": {
+    "1": 1.3411000036285259,
+    "2": 1.7453000036766753,
+    "4": 2.4827999950503,
+    "8": 3.89740000537131
+   },
+   "t_prefill_ms_per_tok": 0.0063,
+   "mem_layer_mb": 28.4
+  },
+  {
+   "t": 125.98572087287903,
+   "event": "profiled",
+   "node": "omer-macbook-pro",
+   "t_decode_ms": {
+    "1": 1.0680420091375709,
+    "2": 1.3353750109672546,
+    "4": 1.465915993321687,
+    "8": 1.8037910340353847
+   },
+   "t_prefill_ms_per_tok": 0.0134,
+   "mem_layer_mb": 28.4
+  },
+  {
+   "t": 128.29113101959229,
+   "event": "rtt",
+   "matrix": {
+    "coordinator": {
+     "rtx": 0.03650000144261867,
+     "omer-macbook-pro": 13.7959999992745
+    },
+    "rtx": {
+     "omer-macbook-pro": 14.01,
+     "coordinator": 0.038
+    },
+    "omer-macbook-pro": {
+     "rtx": 14.698,
+     "coordinator": 12.813
+    }
+   },
+   "mbps": {
+    "coordinator": {
+     "omer-macbook-pro": 90.15875489346162
+    },
+    "rtx": {
+     "omer-macbook-pro": 83.7
+    },
+    "omer-macbook-pro": {
+     "rtx": 90.5,
+     "coordinator": 173.6
+    }
+   }
+  },
+  {
+   "t": 128.59712100028992,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 1,
+   "loaded": 16,
+   "load_s": 0.29
+  },
+  {
+   "t": 128.6731197834015,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 1,
+   "loaded": 8,
+   "load_s": 0.36
+  },
+  {
+   "t": 128.67412042617798,
+   "event": "switch",
+   "version": 1,
+   "old": null,
+   "stage_s": 0.38,
+   "plan": "v1 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms"
+  },
+  {
+   "t": 147.013174533844,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 2,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 147.02521514892578,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 2,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 147.02521514892578,
+   "event": "switch",
+   "version": 2,
+   "old": 1,
+   "stage_s": 0.01,
+   "plan": "v2 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms"
+  },
+  {
+   "t": 147.02521514892578,
+   "event": "migrate",
+   "old": 1,
+   "new": 2,
+   "moved_now": 0,
+   "moved_on_return": 0,
+   "left_to_drain": 0
+  },
+  {
+   "t": 147.02521514892578,
+   "event": "drained",
+   "version": 1
+  },
+  {
+   "t": 234.83300971984863,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 3,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 235.2090060710907,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 3,
+   "loaded": 7,
+   "load_s": 0.37
+  },
+  {
+   "t": 235.2090060710907,
+   "event": "switch",
+   "version": 3,
+   "old": 2,
+   "stage_s": 0.38,
+   "plan": "v3 latency: rtx[0:9]=22.3ms -> omer-macbook-pro[9:24]=22.0ms | bottleneck 22.3ms"
+  },
+  {
+   "t": 235.2090060710907,
+   "event": "migrate",
+   "old": 2,
+   "new": 3,
+   "moved_now": 0,
+   "moved_on_return": 0,
+   "left_to_drain": 0
+  },
+  {
+   "t": 235.21000480651855,
+   "event": "drained",
+   "version": 2
+  },
+  {
+   "t": 296.91482377052307,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 4,
+   "loaded": 15,
+   "load_s": 0.24
+  },
+  {
+   "t": 296.91482377052307,
+   "event": "switch",
+   "version": 4,
+   "old": 3,
+   "stage_s": 0.26,
+   "plan": "v4 latency: rtx[0:24]=59.6ms | bottleneck 59.6ms"
+  },
+  {
+   "t": 296.91482377052307,
+   "event": "migrate",
+   "old": 3,
+   "new": 4,
+   "moved_now": 0,
+   "moved_on_return": 0,
+   "left_to_drain": 0
+  },
+  {
+   "t": 296.91629791259766,
+   "event": "drained",
+   "version": 3
+  },
+  {
+   "t": 411.2247211933136,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 5,
+   "loaded": 24,
+   "load_s": 0.82
+  },
+  {
+   "t": 411.24975538253784,
+   "event": "switch",
+   "version": 5,
+   "old": 4,
+   "stage_s": 0.84,
+   "plan": "v5 latency: omer-macbook-pro[0:24]=35.2ms | bottleneck 35.2ms"
+  },
+  {
+   "t": 411.24975538253784,
+   "event": "migrate",
+   "old": 4,
+   "new": 5,
+   "moved_now": 0,
+   "moved_on_return": 0,
+   "left_to_drain": 0
+  },
+  {
+   "t": 411.24975538253784,
+   "event": "drained",
+   "version": 4
+  },
+  {
+   "t": 461.36579418182373,
+   "event": "node_ready",
+   "node": "omer-macbook-pro",
+   "version": 6,
+   "loaded": 0,
+   "load_s": 0.0
+  },
+  {
+   "t": 461.62160444259644,
+   "event": "node_ready",
+   "node": "rtx",
+   "version": 6,
+   "loaded": 16,
+   "load_s": 0.27
+  },
+  {
+   "t": 461.62260603904724,
+   "event": "switch",
+   "version": 6,
+   "old": 5,
+   "stage_s": 0.27,
+   "plan": "v6 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms"
+  },
+  {
+   "t": 461.62260603904724,
+   "event": "migrate",
+   "old": 5,
+   "new": 6,
+   "moved_now": 0,
+   "moved_on_return": 0,
+   "left_to_drain": 0
+  },
+  {
+   "t": 461.62260603904724,
+   "event": "drained",
+   "version": 5
+  }
+ ],
+ "rtt": {
+  "coordinator": {
+   "rtx": 0.03650000144261867,
+   "omer-macbook-pro": 13.7959999992745
+  },
+  "rtx": {
+   "omer-macbook-pro": 14.01,
+   "coordinator": 0.038
+  },
+  "omer-macbook-pro": {
+   "rtx": 14.698,
+   "coordinator": 12.813
+  }
+ },
+ "mbps": {
+  "coordinator": {
+   "omer-macbook-pro": 90.15875489346162
+  },
+  "rtx": {
+   "omer-macbook-pro": 83.7
+  },
+  "omer-macbook-pro": {
+   "rtx": 90.5,
+   "coordinator": 173.6
+  }
+ },
+ "plans": {
+  "6": {
+   "version": 6,
+   "policy": "memory",
+   "stages": [
+    {
+     "node_id": "rtx",
+     "start": 0,
+     "end": 16,
+     "cost_ms": 47.41491342140217
+    },
+    {
+     "node_id": "omer-macbook-pro",
+     "start": 16,
+     "end": 24,
+     "cost_ms": 18.464150527218656
+    }
+   ],
+   "bottleneck_ms": 47.41491342140217,
+   "latency_ms": 65.89731394934213,
+   "num_layers": 24,
+   "plan_time_ms": 0.10200000542681664,
+   "meta": {
+    "scale": {},
+    "specs": [
+     {
+      "node_id": "rtx",
+      "t_layer_ms": 2.4827999950503,
+      "mem_free": 7396655104,
+      "mem_layer": 29824768,
+      "kv_bytes_per_layer": 8388608,
+      "overhead": 322122547
+     },
+     {
+      "node_id": "omer-macbook-pro",
+      "t_layer_ms": 1.465915993321687,
+      "mem_free": 3669800386,
+      "mem_layer": 29824768,
+      "kv_bytes_per_layer": 8388608,
+      "overhead": 322122547
+     }
+    ]
+   }
+  }
+ },
+ "sched": {
+  "max_decode_mb": 16,
+  "prefill_chunk": 512,
+  "max_prefill_inflight": 1,
+  "depth": null,
+  "max_depth": 12,
+  "kv_token_budget": 16384,
+  "max_active": 64,
+  "planning_batch": 4
+ },
+ "drift": {
+  "enabled": false,
+  "threshold": 0.25,
+  "sustain_s": 30.0,
+  "calib_s": 15.0,
+  "cooldown_s": 30.0,
+  "settle_s": 20.0,
+  "min_gain": 0.1,
+  "migrate": "recompute",
+  "migrate_min_remaining": 32,
+  "horizon_s": 300.0,
+  "pause_estimate_s": 10.0
+ },
+ "summary": {
+  "n_requests": 40,
+  "wall_s": 83.77579665184021,
+  "gen_tokens": 6635,
+  "throughput_tok_s": 79.19948559336387,
+  "per_request_tok_s": 4.286085261275496,
+  "ttft_ms": {
+   "p50": 232.99849033355713,
+   "p95": 1934.7814321517867,
+   "p99": 7135.369181632993
+  },
+  "tpot_ms": {
+   "p50": 245.95767621932612,
+   "p95": 305.37921882156235,
+   "p99": 321.23154374145753
+  },
+  "itl_ms": {
+   "p50": 239.511,
+   "p95": 350.259,
+   "p99": 395.82
+  },
+  "decode_mb": {
+   "n": 984,
+   "mean_size": 6.7022357723577235,
+   "loop_ms_p50": 154.94715000022552,
+   "compute_ms_p50": 97.85,
+   "network_ms_p50": 18.272849996429173,
+   "deser_ms_p50": 0.1897999978910666,
+   "queue_ms_p50": 35.5325
+  },
+  "nodes": {
+   "rtx": {
+    "busy_frac": 0.9202744994510526,
+    "bubble_ratio": 0.07972550054894745,
+    "peak_alloc_gb": 0.654879093170166,
+    "rss_gb": 1.5017013549804688,
+    "n_layers": 16
+   },
+   "omer-macbook-pro": {
+    "busy_frac": 0.2804560873140436,
+    "bubble_ratio": 0.7195439126859564,
+    "peak_alloc_gb": 0.0,
+    "rss_gb": 0.414337158203125,
+    "n_layers": 8
+   }
+  },
+  "plan": "v6 memory: rtx[0:16]=47.4ms -> omer-macbook-pro[16:24]=18.5ms | bottleneck 47.4ms",
+  "mean_bubble_ratio": 0.39963470661745193,
+  "step": "memory",
+  "started": "20:10:20",
+  "config": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "advertise": "172.20.10.4",
+   "port": 29500,
+   "workers": 2,
+   "local_id": "rtx",
+   "local_device": "cuda",
+   "local_mem_limit_gb": null,
+   "sequence": "memory,latency,solo:rtx,solo:omer-macbook-pro,memory,latency",
+   "rate": 1.5,
+   "n": 40,
+   "seed": 0,
+   "warmup": 4,
+   "min_prompt": 100,
+   "max_prompt": 1000,
+   "prompt_median": 300,
+   "min_out": 50,
+   "max_out": 300,
+   "out_median": 120,
+   "kv_budget": 16384,
+   "profile_budget": 8.0,
+   "overhead_gb": 0.3,
+   "out": null
+  }
+ }
+}

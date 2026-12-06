@@ -1,0 +1,3 @@
+node,host,os,accel,device,mem_free_gb,ram_total_gb,slowdown,t_layer_b1_ms,t_layer_b4_ms,t_prefill_ms_per_tok,mem_layer_mb
+rtx,LAPTOP-6915658E,Windows 10,NVIDIA GeForce RTX 4060 Laptop GPU,cuda,6.89,15.8,1.0,1.3411000036285259,2.4827999950503,0.006348437494807513,28.4
+omer-macbook-pro,Omer-MacBook-Pro.local,Darwin 24.6.0,Apple GPU (MPS),mps,3.42,16.0,1.0,1.0680420091375709,1.465915993321687,0.013433922049443936,28.4

@@ -1,0 +1,75 @@
+{
+ "n_requests": 40,
+ "wall_s": 58.138814210891724,
+ "gen_tokens": 6635,
+ "throughput_tok_s": 114.12341462507847,
+ "per_request_tok_s": 7.636304581920035,
+ "ttft_ms": {
+  "p50": 197.57747650146484,
+  "p95": 476.81305408477783,
+  "p99": 503.62059116363525
+ },
+ "tpot_ms": {
+  "p50": 137.40649232287757,
+  "p95": 165.39337631206365,
+  "p99": 167.13066272866084
+ },
+ "itl_ms": {
+  "p50": 133.0,
+  "p95": 203.001,
+  "p99": 255.508
+ },
+ "decode_mb": {
+  "n": 1447,
+  "mean_size": 4.557705597788528,
+  "loop_ms_p50": 90.66919999895617,
+  "compute_ms_p50": 46.281000000000006,
+  "network_ms_p50": 16.024399995837822,
+  "deser_ms_p50": 0.10839999543642626,
+  "queue_ms_p50": 12.012
+ },
+ "nodes": {
+  "rtx": {
+   "busy_frac": 0.8333575058672494,
+   "bubble_ratio": 0.16664249413275056,
+   "peak_alloc_gb": 0.39940977096557617,
+   "rss_gb": 1.4938316345214844,
+   "n_layers": 9
+  },
+  "omer-macbook-pro": {
+   "busy_frac": 0.5857245164651991,
+   "bubble_ratio": 0.4142754835348009,
+   "peak_alloc_gb": 0.0,
+   "rss_gb": 0.4155120849609375,
+   "n_layers": 15
+  }
+ },
+ "plan": "v7 latency: rtx[0:9]=22.3ms -> omer-macbook-pro[9:24]=22.0ms | bottleneck 22.3ms",
+ "mean_bubble_ratio": 0.29045898883377574,
+ "step": "latency",
+ "started": "20:11:48",
+ "config": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "advertise": "172.20.10.4",
+  "port": 29500,
+  "workers": 2,
+  "local_id": "rtx",
+  "local_device": "cuda",
+  "local_mem_limit_gb": null,
+  "sequence": "memory,latency,solo:rtx,solo:omer-macbook-pro,memory,latency",
+  "rate": 1.5,
+  "n": 40,
+  "seed": 0,
+  "warmup": 4,
+  "min_prompt": 100,
+  "max_prompt": 1000,
+  "prompt_median": 300,
+  "min_out": 50,
+  "max_out": 300,
+  "out_median": 120,
+  "kv_budget": 16384,
+  "profile_budget": 8.0,
+  "overhead_gb": 0.3,
+  "out": null
+ }
+}
