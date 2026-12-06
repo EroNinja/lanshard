@@ -1,0 +1,98 @@
+[
+  {
+    "prompt": "Explain pipeline parallelism in two sentences.",
+    "cluster": "Pipeline parallelism refers to the ability of a pipeline to process multiple tasks simultaneously, thereby increasing the overall throughput and efficiency of the pipeline.",
+    "cluster_s": 1.41,
+    "cluster_tokens": 28,
+    "hf_fp16_cuda": "Pipeline parallelism refers to the ability of a pipeline to process multiple tasks simultaneously, thereby increasing the overall throughput and efficiency of the pipeline.",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "Pipeline parallelism refers to the ability of a pipeline to process multiple tasks simultaneously, thereby increasing the overall throughput and efficiency of the pipeline.",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "prompt": "What is the capital of Australia, and why is it not Sydney?",
+    "cluster": "The capital of Australia is Canberra. Canberra is the capital city of the Australian Capital Territory (ACT), which is a federal state in the northeastern part of the country. The capital city is located on the northern coast of the ACT, near the city of Canberra. Canberra is known for its modern and progressive architecture, and it",
+    "cluster_s": 3.14,
+    "cluster_tokens": 64,
+    "hf_fp16_cuda": "The capital of Australia is Canberra. Canberra is the capital city of the Australian Capital Territory (ACT), which is a federal state in the northeastern part of the country. The capital city is located on the northern coast of the ACT, near the city of Canberra. Canberra is known for its modern and progressive architecture, and it",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "The capital of Australia is Canberra. Canberra is the capital city of the Australian Capital Territory (ACT), which is a federal state in the northeastern part of the country. The capital city is located on the northern coast of the ACT, near the city of Canberra. Canberra is known for its modern and progressive architecture, and it",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "prompt": "Write a haiku about a laptop overheating.",
+    "cluster": "Laptop's heat rises,\nSilent alarm blares,\nCooling system fails.",
+    "cluster_s": 0.94,
+    "cluster_tokens": 18,
+    "hf_fp16_cuda": "Laptop's heat rises,\nSilent alarm blares,\nCooling system fails.",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "Laptop's heat rises,\nSilent alarm blares,\nCooling system fails.",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "prompt": "List three differences between TCP and UDP.",
+    "cluster": "Certainly! TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two fundamental protocols used for transmitting data over computer networks. Here are three key differences between TCP and UDP:\n\n1. **Reliability vs. Speed**:\n   - **TCP**: TCP provides a higher level of reliability by ensuring that data is",
+    "cluster_s": 3.18,
+    "cluster_tokens": 64,
+    "hf_fp16_cuda": "Certainly! TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two fundamental protocols used for transmitting data over computer networks. Here are three key differences between TCP and UDP:\n\n1. **Reliability vs. Speed**:\n   - **TCP**: TCP provides a reliable and ordered delivery of data. It ensures",
+    "hf_fp16_cuda_exact": false,
+    "hf_fp16_cuda_first_diff_token": 55,
+    "hf_fp32_cpu": "Certainly! TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are two fundamental protocols used for transmitting data over computer networks. Here are three key differences between TCP and UDP:\n\n1. **Reliability vs. Non-reliability**:\n   - **TCP**: TCP is designed to provide reliable data transmission.",
+    "hf_fp32_cpu_exact": false,
+    "hf_fp32_cpu_first_diff_token": 44
+  },
+  {
+    "prompt": "What is 17 times 23? Show the steps.",
+    "cluster": "To find the product of 17 and 23, you can use the standard multiplication method. Here are the steps:\n\n1. **Write down the numbers**: Start with 17 and 23.\n2. **Multiply 17 by 3**: Write down 3 and then multiply 1",
+    "cluster_s": 3.02,
+    "cluster_tokens": 64,
+    "hf_fp16_cuda": "To find the product of 17 and 23, you can use the standard multiplication method. Here are the steps:\n\n1. **Write down the numbers**: Start with 17 and 23.\n2. **Multiply 17 by 3**: Write down 3 and then multiply 1",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "To find the product of 17 and 23, you can use the standard multiplication method. Here are the steps:\n\n1. Multiply 17 by 3 (the ones digit of 23):\n   \\[\n   17 \\times 3 = 51\n   \\]\n\n2",
+    "hf_fp32_cpu_exact": false,
+    "hf_fp32_cpu_first_diff_token": 28
+  },
+  {
+    "prompt": "Give a one-paragraph summary of how a transformer decoder layer works.",
+    "cluster": "A transformer decoder layer is a type of neural network architecture designed to process sequential data, such as text or speech. It is composed of multiple transformer blocks, each of which is responsible for processing a specific sequence of tokens. The transformer block consists of multiple self-attention layers, which allow the decoder to maintain a state of",
+    "cluster_s": 2.81,
+    "cluster_tokens": 64,
+    "hf_fp16_cuda": "A transformer decoder layer is a type of neural network architecture designed to process sequential data, such as text or speech. It is composed of multiple transformer blocks, each of which is responsible for processing a specific sequence of tokens. The transformer block consists of multiple self-attention layers, which allow the decoder to maintain a state of",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "A transformer decoder layer is a type of neural network architecture designed to process sequential data, such as text or speech. It is composed of multiple transformer blocks, each of which is responsible for processing a specific sequence of tokens. The transformer block consists of multiple self-attention layers, which allow the decoder to maintain a state of",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "prompt": "Translate 'the model is split across two laptops' into Spanish and French.",
+    "cluster": "The model is split across two laptops in Spanish: \"El modelo se divide entre dos laptops\". In French, it would be: \"Le modèle est divisé entre deux ordinateurs\".",
+    "cluster_s": 1.74,
+    "cluster_tokens": 39,
+    "hf_fp16_cuda": "The model is split across two laptops in Spanish: \"El modelo se divide entre dos laptops\". In French, it would be: \"Le modèle est divisé entre deux ordinateurs\".",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "The model is split across two laptops in Spanish: \"El modelo se divide entre dos laptops\". In French, it would be: \"Le modèle est divisé entre deux ordinateurs\".",
+    "hf_fp32_cpu_exact": true,
+    "hf_fp32_cpu_first_diff_token": null
+  },
+  {
+    "prompt": "Why does unified memory matter for running language models on a Mac?",
+    "cluster": "Unified memory (UM) is a feature in the AWS Lambda runtime that allows you to run your code on a single instance of the AWS Lambda runtime, rather than on multiple instances. This is particularly useful for running large-scale language models, as it allows you to take advantage of the compute power of a single instance while still",
+    "cluster_s": 3.14,
+    "cluster_tokens": 64,
+    "hf_fp16_cuda": "Unified memory (UM) is a feature in the AWS Lambda runtime that allows you to run your code on a single instance of the AWS Lambda runtime, rather than on multiple instances. This is particularly useful for running large-scale language models, as it allows you to take advantage of the compute power of a single instance while still",
+    "hf_fp16_cuda_exact": true,
+    "hf_fp16_cuda_first_diff_token": null,
+    "hf_fp32_cpu": "Unified memory (UM) is a feature in the AWS Lambda runtime that allows you to run your code on a single instance of the AWS Lambda runtime, rather than on multiple instances. This is particularly useful for running large-scale language models, such as those used in natural language processing (NLP) tasks, on a single",
+    "hf_fp32_cpu_exact": false,
+    "hf_fp32_cpu_first_diff_token": 47
+  }
+]

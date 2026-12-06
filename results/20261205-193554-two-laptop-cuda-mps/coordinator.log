@@ -1,0 +1,14 @@
+$ -m lanshard.coordinator --model Qwen/Qwen2.5-0.5B-Instruct --workers 2 --advertise 172.20.10.4 --port 29500 --http 8000
+2026-12-05 19:34:41,442 [coord] INFO coordinator up: control 172.20.10.4:29500, data 172.20.10.4:51166 (tcp), model Qwen/Qwen2.5-0.5B-Instruct on cuda
+workers: python -m lanshard.worker --coordinator 172.20.10.4:29500 --transport tcp
+2026-12-05 19:34:41,642 [coord] INFO event join {'node': 'rtx', 'accel': 'NVIDIA GeForce RTX 4060 Laptop GPU', 'mem_free_gb': 1.1}
+2026-12-05 19:35:11,375 [coord] INFO event join {'node': 'omer-macbook-pro', 'accel': 'Apple GPU (MPS)', 'mem_free_gb': 3.55}
+2026-12-05 19:35:32,719 [coord] INFO event profiled {'node': 'rtx', 't_decode_ms': {'1': 1.465100001951214, '2': 1.8371000041952357, '4': 2.593400000478141, '8': 4.192100001091603}, 't_prefill_ms_per_tok': 0.0068, 'mem_layer_mb': 28.4}
+2026-12-05 19:35:51,169 [coord] INFO event profiled {'node': 'omer-macbook-pro', 't_decode_ms': {'1': 1.0386670473963022, '2': 1.2413329677656293, '4': 1.3629579916596413, '8': 1.6835840069688857}, 't_prefill_ms_per_tok': 0.0131, 'mem_layer_mb': 28.4}
+2026-12-05 19:35:53,573 [coord] INFO event rtt {'matrix': {'coordinator': {'rtx': 0.03860000288113952, 'omer-macbook-pro': 14.750400005141273}, 'rtx': {'omer-macbook-pro': 15.527, 'coordinator': 0.036}, 'omer-macbook-pro': {'rtx': 15.321, 'coordinator': 12.237}}, 'mbps': {'coordinator': {'omer-macbook-pro': 82.45706549634461}, 'rtx': {'omer-macbook-pro': 86.1}, 'omer-macbook-pro': {'rtx': 81.9, 'coordinator': 128.5}}}
+2026-12-05 19:35:53,576 [coord] INFO planned v1 latency: rtx[0:8]=20.7ms -> omer-macbook-pro[8:24]=21.8ms | bottleneck 21.8ms (2.30 ms to plan)
+2026-12-05 19:35:53,728 [coord] INFO event node_ready {'node': 'rtx', 'version': 1, 'loaded': 8, 'load_s': 0.13}
+2026-12-05 19:35:54,305 [coord] INFO event node_ready {'node': 'omer-macbook-pro', 'version': 1, 'loaded': 16, 'load_s': 0.7}
+2026-12-05 19:35:54,307 [coord] INFO event switch {'version': 1, 'old': None, 'stage_s': 0.73, 'plan': 'v1 latency: rtx[0:8]=20.7ms -> omer-macbook-pro[8:24]=21.8ms | bottleneck 21.8ms'}
+v1 latency: rtx[0:8]=20.7ms -> omer-macbook-pro[8:24]=21.8ms | bottleneck 21.8ms
+OpenAI-compatible API on http://0.0.0.0:8000/v1/chat/completions
